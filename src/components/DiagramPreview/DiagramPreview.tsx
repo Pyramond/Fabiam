@@ -4,16 +4,29 @@ import { ArcherContainer, ArcherElement } from 'react-archer';
 
 export default function DiagramPreview() {
 
-    const { steps, updateStepLabel, removeStep } = useDiagram()
+    const { steps, updateStepLabel, removeStep, updateInNode, updateOutNode } = useDiagram()
 
     return <ArcherContainer className={"m-10"}>
         {steps.map((step,index) => (
-            <ArcherElement
-                key={step.id}
-                id={step.id}
-                relations={index < steps.length - 1 ? [ { targetId: steps[index + 1].id } ] : []}
-            >
-                <div className={`${step.kind === "primary" ? "bg-blue-50" : "bg-neutral-50"} border border-black w-60 h-30 mb-15 flex flex-col justify-center p-2`}>
+            <div key={step.id} className={"grid grid-cols-[11rem_15rem_11rem] items-center gap-5 mb-15"}>
+                <div>
+                {step.inNode !== undefined && <div className={"w-44 rounded-lg border border-dashed border-emerald-500 bg-emerald-50 px-2 py-1 shadow-sm"}>
+                    <span className={"block text-center text-[10px] font-semibold uppercase tracking-wider text-emerald-700"}>Entrée</span>
+                    <TextInput
+                        variant="unstyled"
+                        value={step.inNode}
+                        onChange={(event) => updateInNode(event.currentTarget.value, step.id)}
+                        size={"sm"}
+                        placeholder={"Entrée…"}
+                        styles={{ input: { textAlign: "center", fontWeight: 500 } }}
+                    />
+                </div>}
+                </div>
+                <ArcherElement
+                    id={step.id}
+                    relations={index < steps.length - 1 ? [ { targetId: steps[index + 1].id } ] : []}
+                >
+                <div className={`${step.kind === "primary" ? "bg-blue-50" : "bg-neutral-50"} border border-black w-60 flex flex-col justify-center p-2 gap-2`}>
                     <TextInput
                         variant="unstyled"
                         value={step.label}
@@ -21,9 +34,27 @@ export default function DiagramPreview() {
                         size={"lg"}
                         styles={{ input: { textAlign: "center" } }}
                     />
+                    <div className={"flex flex-row gap-1 w-full"}>
+                        <Button variant={"light"} className={"flex-1"} onClick={() => updateInNode("In node", step.id)}>Entrée</Button>
+                        <Button variant={"light"} className={"flex-1"} onClick={() => updateOutNode("Out Node", step.id)}>Sortie</Button>
+                    </div>
                     <Button variant={"light"} color={"red"} onClick={() => removeStep(step.id)}>Supprimer</Button>
                 </div>
-            </ArcherElement>
+                </ArcherElement>
+                <div>
+                {step.outNode !== undefined && <div className={"w-44 rounded-lg border border-dashed border-amber-500 bg-amber-50 px-2 py-1 shadow-sm"}>
+                    <span className={"block text-center text-[10px] font-semibold uppercase tracking-wider text-amber-700"}>Sortie</span>
+                    <TextInput
+                        variant="unstyled"
+                        value={step.outNode}
+                        onChange={(event) => updateOutNode(event.currentTarget.value, step.id)}
+                        size={"sm"}
+                        placeholder={"Sortie…"}
+                        styles={{ input: { textAlign: "center", fontWeight: 500 } }}
+                    />
+                </div>}
+                </div>
+            </div>
         ))}
     </ArcherContainer>
 }
