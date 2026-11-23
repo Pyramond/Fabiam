@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
 import { Button } from "@mantine/core";
-import {useDiagram} from "../../context/DiagramContext.tsx";
+import { useDiagram } from "../../context/DiagramContext.tsx";
 import ExportMenu from "./components/ExportMenu.tsx";
+import ImportJSON from "./components/importJSON.tsx";
 
 export default function ToolBar(): ReactNode {
 
@@ -13,7 +14,7 @@ export default function ToolBar(): ReactNode {
             <Button onClick={() => addStep(crypto.randomUUID(), "Secondary step", "secondary")}>Ajouter un bloc secondaire</Button>
         </div>
         <div className={"flex flex-row gap-1 justify-center"}>
-            <Button variant={"light"}>Importer JSON</Button>
+            <ImportJSON />
             <ExportMenu />
         </div>
     </div>
