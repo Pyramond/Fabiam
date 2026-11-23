@@ -1,15 +1,7 @@
 import { pdf } from "@react-pdf/renderer";
 import DiagramPdf from "./DiagramPdf.tsx";
 import type { Diagram } from "../../types/diagram.types.ts";
-
-function slugify(text: string): string {
-    return text
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-}
+import { slugify } from "../../utils/slugify.ts";
 
 export async function downloadDiagramPdf(data: Diagram) {
     const blob = await pdf(<DiagramPdf data={data} />).toBlob();
