@@ -9,6 +9,8 @@ type DiagramContextType = {
     steps: Step[];
     addStep: (id: string, label:string, kind: "primary" | "secondary") => void;
     removeLastStep: () => void;
+    updateStepLabel: (id: string, label: string) => void;
+    removeStep: (id: string) => void;
 }
 
 const DiagramContext = createContext<DiagramContextType | null>(null);
@@ -27,10 +29,20 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         }])
     }
 
+    function updateStepLabel(id: string, label: string) {
+        setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, label } : step)));
+    }
+
     function removeLastStep() {}
 
+    function removeStep(id: string) {
+        setSteps(
+            steps.filter(a => a.id !== id)
+        )
+    }
+
     return (
-        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep }}>
+        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep }}>
             {children}
         </DiagramContext.Provider>
     )
