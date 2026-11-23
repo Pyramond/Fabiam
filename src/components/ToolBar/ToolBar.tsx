@@ -7,7 +7,7 @@ export default function ToolBar(): ReactNode {
     const { addStep } = useDiagram();
 
     return <div className={"flex flex-row gap-1"}>
-        <Button onClick={() => addStep(crypto.randomUUID(), "step", "primary")}>Ajouter un bloc primaire</Button>
-        <Button>Ajouter un bloc secondaire</Button>
+        <Button onClick={() => addStep(crypto.randomUUID(), "Primary step", "primary")}>Ajouter un bloc primaire</Button>
+        <Button onClick={() => addStep(crypto.randomUUID(), "Secondary step", "secondary")}>Ajouter un bloc secondaire</Button>
     </div>
 }
