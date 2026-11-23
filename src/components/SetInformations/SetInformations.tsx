@@ -6,7 +6,7 @@ export default function SetInformations(): ReactNode {
 
     const { setTitle, title, description, setDescription } = useDiagram();
 
-    return <div className={"flex flex-col p-5 md:flex-row gap-3 mt-5 justify-center"}>
+    return <div className={"flex flex-col p-5 md:flex-row gap-3 mt-5"}>
         <TextInput label={"Nom du diagramme"} value={title} onChange={(event) => setTitle(event.currentTarget.value)} />
         <TextInput label={"Description du diagramme"} value={description} onChange={(event) => setDescription(event.currentTarget.value)} />
     </div>
