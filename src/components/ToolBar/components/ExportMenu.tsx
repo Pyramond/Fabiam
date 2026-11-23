@@ -2,6 +2,7 @@ import type {ReactNode} from "react";
 import {Button, Menu} from "@mantine/core";
 import {useDiagram} from "../../../context/DiagramContext.tsx";
 import ExportPDF from "./ExportPDF.tsx";
+import ExportJSON from "./ExportJSON.tsx";
 
 export default function ExportMenu(): ReactNode {
 
@@ -15,7 +16,7 @@ export default function ExportMenu(): ReactNode {
         <Menu.Dropdown>
             <ExportPDF />
             <Menu.Item>PNG</Menu.Item>
-            <Menu.Item>JSON</Menu.Item>
+            <ExportJSON />
 
         </Menu.Dropdown>
     </Menu>
