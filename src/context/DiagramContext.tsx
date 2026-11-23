@@ -1,5 +1,5 @@
 import { createContext, type ReactNode, useContext, useState } from "react";
-import type { Step } from "../types/diagram.types.ts"
+import type { Diagram, Step } from "../types/diagram.types.ts"
 
 type DiagramContextType = {
     title: string;
@@ -15,6 +15,7 @@ type DiagramContextType = {
     updateOutNode: (outNode: string, id: string) => void;
     toggleInNode: (id: string) => void;
     toggleOutNode: (id: string) => void;
+    loadDiagram: (diagram: Diagram) => void;
 }
 
 const DiagramContext = createContext<DiagramContextType | null>(null);
@@ -65,8 +66,14 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         ));
     }
 
+    function loadDiagram(diagram: Diagram) {
+        setTitle(diagram.title);
+        setDescription(diagram.description);
+        setSteps(diagram.steps);
+    }
+
     return (
-        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode }}>
+        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode, loadDiagram }}>
             {children}
         </DiagramContext.Provider>
     )
