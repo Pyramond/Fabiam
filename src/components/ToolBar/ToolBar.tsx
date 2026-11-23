@@ -1,0 +1,13 @@
+import type {ReactNode} from "react";
+import { Button } from "@mantine/core";
+import {useDiagram} from "../../context/DiagramContext.tsx";
+
+export default function ToolBar(): ReactNode {
+
+    const { addStep } = useDiagram();
+
+    return <div className={"flex flex-row gap-1"}>
+        <Button onClick={() => addStep(crypto.randomUUID(), "step", "primary")}>Ajouter un bloc primaire</Button>
+        <Button>Ajouter un bloc secondaire</Button>
+    </div>
+}
