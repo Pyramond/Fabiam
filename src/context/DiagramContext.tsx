@@ -2,25 +2,26 @@ import {createContext, type ReactNode, useContext, useState} from "react";
 
 type DiagramContextType = {
     title: string;
-    subtitle: string;
+    description: string;
     setTitle: (title: string) => void;
-    setSubtitle: (subtitle: string) => void;
+    setDescription: (subtitle: string) => void;
 }
 
 const DiagramContext = createContext<DiagramContextType | null>(null);
 
 export function DiagramContextProvider({ children }: { children: ReactNode }) {
 
-    const [title, setTitle] = useState<string>("Diagram");
-    const [subtitle, setSubtitle] = useState<string>("Diagram subtitle");
+    const [title, setTitle] = useState<string>("");
+    const [description, setDescription] = useState<string>("");
 
     return (
-        <DiagramContext.Provider value={{ title, subtitle, setTitle, setSubtitle }}>
+        <DiagramContext.Provider value={{ title, description, setTitle, setDescription }}>
             {children}
         </DiagramContext.Provider>
     )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useDiagram() {
     const context = useContext(DiagramContext);
 
