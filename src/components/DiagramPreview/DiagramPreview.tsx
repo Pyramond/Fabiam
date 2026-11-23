@@ -4,7 +4,7 @@ import { ArcherContainer, ArcherElement } from 'react-archer';
 
 export default function DiagramPreview() {
 
-    const { steps, updateStepLabel, removeStep, updateInNode, updateOutNode } = useDiagram()
+    const { steps, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode } = useDiagram()
 
     return <ArcherContainer className={"m-10"}>
         {steps.map((step,index) => (
@@ -35,8 +35,8 @@ export default function DiagramPreview() {
                         styles={{ input: { textAlign: "center" } }}
                     />
                     <div className={"flex flex-row gap-1 w-full"}>
-                        <Button variant={"light"} className={"flex-1"} onClick={() => updateInNode("In node", step.id)}>Entrée</Button>
-                        <Button variant={"light"} className={"flex-1"} onClick={() => updateOutNode("Out Node", step.id)}>Sortie</Button>
+                        <Button variant={"light"} className={"flex-1"} onClick={() => toggleInNode(step.id)}>Entrée</Button>
+                        <Button variant={"light"} className={"flex-1"} onClick={() => toggleOutNode(step.id)}>Sortie</Button>
                     </div>
                     <Button variant={"light"} color={"red"} onClick={() => removeStep(step.id)}>Supprimer</Button>
                 </div>
