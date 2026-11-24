@@ -39,7 +39,7 @@ export default function CommentaryBtn({ id }: { id:string }): ReactNode {
         </Modal>
 
 
-        <ActionIcon variant={`${commentary === "" ? "transparent" : "outline"}`} onClick={open}>
+        <ActionIcon variant={`${commentary === "" ? "transparent" : "outline"}`} onClick={open} id={"tour-target-5"}>
             <TextIcon width={20} height={20} />
         </ActionIcon>
     </>

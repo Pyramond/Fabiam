@@ -50,6 +50,7 @@ export default function DiagramPreview() {
                                 if (typeof value !== "number") return;
                                 movePosition(index, value - 1);
                             }}
+                            id={"tour-target-4"}
                         />
 
                         <CommentaryBtn id={step.id} />
@@ -67,7 +68,7 @@ export default function DiagramPreview() {
                         <Button variant={"light"} className={"flex-1"} onClick={() => toggleInNode(step.id)} leftSection={<LeftIcon width={20} height={20} />}>Entrée</Button>
                         <Button variant={"light"} className={"flex-1"} onClick={() => toggleOutNode(step.id)} rightSection={<RightIcon width={20} height={20} />}>Sortie</Button>
                     </div>
-                    <Button variant={"light"} color={"red"} onClick={() => removeStep(step.id)} leftSection={<BinIcon width={20} height={20} />}>Supprimer</Button>
+                    <Button variant={"light"} color={"red"} onClick={() => removeStep(step.id)} leftSection={<BinIcon width={20} height={20} />} id={"tour-target-6"}>Supprimer</Button>
                 </div>
                 </ArcherElement>
                 <div>
