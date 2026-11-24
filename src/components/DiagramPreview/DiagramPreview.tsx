@@ -30,7 +30,9 @@ export default function DiagramPreview() {
                     id={step.id}
                     relations={index < steps.length - 1 ? [ { targetId: steps[index + 1].id } ] : []}
                 >
-                <div className={`${step.kind === "primary" ? "bg-blue-50" : "bg-neutral-50"} border border-black w-60 flex flex-col justify-center p-2 gap-2`}>
+                <div className={`w-60 flex flex-col justify-center gap-2 rounded-xl border border-t-4 bg-white p-3 shadow-sm ${step.kind === "primary"
+                    ? "border-blue-200 border-t-blue-600"
+                    : "border-neutral-200 border-t-neutral-400"}`}>
                     <TextInput
                         variant="unstyled"
                         value={step.label}
