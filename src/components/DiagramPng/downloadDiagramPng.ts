@@ -1,7 +1,7 @@
 import type { Diagram } from "../../types/diagram.types.ts";
 import {
     W, CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, BLUE, BLACK,
-    SIDE_TEXT, computeLayout, type TextStyle,
+    SIDE_TEXT, COMMENT_TEXT, computeLayout, type TextStyle,
 } from "../../utils/diagramLayout.ts";
 import { slugify } from "../../utils/slugify.ts";
 
@@ -30,10 +30,10 @@ function wrapToWidth(ctx: CanvasRenderingContext2D, text: string, maxWidth: numb
     return lines;
 }
 
-function drawLabel(ctx: CanvasRenderingContext2D, lines: string[], cx: number, cy: number, style: TextStyle, color: string) {
+function drawLabel(ctx: CanvasRenderingContext2D, lines: string[], cx: number, cy: number, style: TextStyle, color: string, align: CanvasTextAlign = "center") {
     ctx.fillStyle = color;
     ctx.font = `${style.bold ? "bold " : ""}${style.size}px ${FONT}`;
-    ctx.textAlign = "center";
+    ctx.textAlign = align;
     ctx.textBaseline = "alphabetic";
     const first = cy - ((lines.length - 1) * style.lineH) / 2 + style.size * 0.35;
     lines.forEach((line, i) => ctx.fillText(line, cx, first + i * style.lineH));
@@ -87,8 +87,8 @@ function renderDiagram(data: Diagram): HTMLCanvasElement {
     const descLines = data.description ? wrapToWidth(ctx, data.description, W) : [];
     const headerH = TITLE_SIZE + 6 + descLines.length * DESC_LINE_H + 16;
 
-    const { items, height: diagramH } = computeLayout(data.steps);
-    const width = W + PADDING * 2;
+    const { items, height: diagramH, width: diagramW } = computeLayout(data.steps);
+    const width = diagramW + PADDING * 2;
     const height = PADDING * 2 + headerH + diagramH;
 
     canvas.width = Math.ceil(width * SCALE);
@@ -130,6 +130,10 @@ function renderDiagram(data: Diagram): HTMLCanvasElement {
             drawBox(ctx, SIDE_OUT_X, item.outBox.y, SIDE_W, item.outBox.h, "#FFFFFF", BLUE, 0.5);
             drawLabel(ctx, item.outBox.lines, SIDE_OUT_X + SIDE_W / 2, centerY, SIDE_TEXT, BLUE);
             drawArrow(ctx, right, centerY, SIDE_OUT_X, centerY, BLUE);
+        }
+
+        if (item.comment) {
+            drawLabel(ctx, item.comment.lines, item.comment.x, centerY, COMMENT_TEXT, BLACK, "left");
         }
     });
 

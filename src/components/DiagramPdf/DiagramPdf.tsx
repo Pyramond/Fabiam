@@ -1,8 +1,8 @@
 import { Document, Page, View, Text, Svg, Rect, Line, Polygon, G, StyleSheet } from "@react-pdf/renderer";
 import type { Diagram, Step } from "../../types/diagram.types.ts";
 import {
-    W, CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, BLUE, BLACK,
-    SIDE_TEXT, computeLayout, type TextStyle,
+    CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, BLUE, BLACK,
+    SIDE_TEXT, COMMENT_TEXT, computeLayout, type TextStyle,
 } from "../../utils/diagramLayout.ts";
 
 const A4_W = 595.28;
@@ -10,7 +10,7 @@ const A4_H = 841.89;
 const PAGE_PADDING = 30;
 const HEADER_H = 50;
 
-function Label({ lines, cx, cy, style, color }: { lines: string[]; cx: number; cy: number; style: TextStyle; color: string }) {
+function Label({ lines, cx, cy, style, color, anchor = "middle" }: { lines: string[]; cx: number; cy: number; style: TextStyle; color: string; anchor?: "start" | "middle" }) {
     const first = cy - ((lines.length - 1) * style.lineH) / 2 + style.size * 0.35;
     return (
         <>
@@ -19,7 +19,7 @@ function Label({ lines, cx, cy, style, color }: { lines: string[]; cx: number; c
                     key={i}
                     x={cx}
                     y={first + i * style.lineH}
-                    textAnchor="middle"
+                    textAnchor={anchor}
                     fill={color}
                     style={{ fontSize: style.size, fontFamily: style.bold ? "Helvetica-Bold" : "Helvetica" } as never}
                 >
@@ -45,12 +45,12 @@ function Arrow({ x1, y1, x2, y2, color = BLACK }: { x1: number; y1: number; x2: 
 }
 
 function DiagramSvg({ steps, width, height }: { steps: Step[]; width: number; height: number }) {
-    const { items, height: logicalH } = computeLayout(steps);
+    const { items, height: logicalH, width: logicalW } = computeLayout(steps);
     const left = CX - BOX_W / 2;
     const right = CX + BOX_W / 2;
 
     return (
-        <Svg width={width} height={height} viewBox={`0 0 ${W} ${logicalH}`}>
+        <Svg width={width} height={height} viewBox={`0 0 ${logicalW} ${logicalH}`}>
             {items.map((item, i) => {
                 const centerY = item.y + item.h / 2;
                 const next = items[i + 1];
@@ -101,6 +101,10 @@ function DiagramSvg({ steps, width, height }: { steps: Step[]; width: number; he
                                 <Arrow x1={right} y1={centerY} x2={SIDE_OUT_X} y2={centerY} color={BLUE} />
                             </G>
                         )}
+
+                        {item.comment && (
+                            <Label lines={item.comment.lines} cx={item.comment.x} cy={centerY} style={COMMENT_TEXT} color={BLACK} anchor="start" />
+                        )}
                     </G>
                 );
             })}
@@ -118,11 +122,11 @@ const styles = StyleSheet.create({
 });
 
 export default function DiagramPdf({ data }: { data: Diagram }) {
-    const { height: logicalH } = computeLayout(data.steps);
+    const { height: logicalH, width: logicalW } = computeLayout(data.steps);
 
     const availW = A4_W - PAGE_PADDING * 2;
     const availH = A4_H - PAGE_PADDING * 2 - HEADER_H;
-    const scale = Math.min(1, availW / W, availH / logicalH);
+    const scale = Math.min(1, availW / logicalW, availH / logicalH);
 
     return (
         <Document title={data.title || "Diagramme de fabrication"}>
@@ -135,7 +139,7 @@ export default function DiagramPdf({ data }: { data: Diagram }) {
                     {data.steps.length === 0 ? (
                         <Text style={styles.empty}>Aucune étape.</Text>
                     ) : (
-                        <DiagramSvg steps={data.steps} width={W * scale} height={logicalH * scale} />
+                        <DiagramSvg steps={data.steps} width={logicalW * scale} height={logicalH * scale} />
                     )}
                 </View>
             </Page>

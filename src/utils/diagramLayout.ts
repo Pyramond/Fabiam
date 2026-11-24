@@ -9,6 +9,8 @@ export const GAP = 14;
 export const SIDE_W = 110;
 export const SIDE_IN_X = 0;
 export const SIDE_OUT_X = W - SIDE_W;
+export const COMMENT_GAP = 10;
+export const COMMENT_W = 120;
 
 export const CYAN = "#CFF5F7";
 export const BLUE = "#2B50F0";
@@ -19,6 +21,7 @@ export type TextStyle = { size: number; bold: boolean; lineH: number; maxChars: 
 export const STEP_TEXT: TextStyle = { size: 6.5, bold: false, lineH: 8, maxChars: 50 };
 export const PROD_TEXT: TextStyle = { size: 8, bold: true, lineH: 10, maxChars: 40 };
 export const SIDE_TEXT: TextStyle = { size: 6.5, bold: false, lineH: 10, maxChars: 22 };
+export const COMMENT_TEXT: TextStyle = { size: 6.5, bold: false, lineH: 8, maxChars: 32 };
 
 export function wrap(text: string, maxChars: number): string[] {
     const lines: string[] = [];
@@ -38,6 +41,8 @@ export function wrap(text: string, maxChars: number): string[] {
 }
 
 export type SideLayout = { lines: string[]; y: number; h: number };
+/** Commentaire : texte aligné à gauche à partir de x, centré verticalement sur l'étape. */
+export type CommentLayout = { lines: string[]; x: number; h: number };
 export type StepLayout = {
     step: Step;
     lines: string[];
@@ -46,6 +51,7 @@ export type StepLayout = {
     h: number;
     inBox?: SideLayout;
     outBox?: SideLayout;
+    comment?: CommentLayout;
 };
 
 function sideBox(label: string | undefined, centerY: number): SideLayout | undefined {
@@ -55,9 +61,18 @@ function sideBox(label: string | undefined, centerY: number): SideLayout | undef
     return { lines, h, y: centerY - h / 2 };
 }
 
-export function computeLayout(steps: Step[]): { items: StepLayout[]; height: number } {
+// À droite de l'étape, ou à droite de la sortie s'il y en a une.
+function commentBlock(step: Step): CommentLayout | undefined {
+    if (step.commentary === undefined || step.commentary.trim() === "") return undefined;
+    const lines = wrap(step.commentary, COMMENT_TEXT.maxChars);
+    const x = (step.outNode !== undefined ? SIDE_OUT_X + SIDE_W : CX + BOX_W / 2) + COMMENT_GAP;
+    return { lines, x, h: lines.length * COMMENT_TEXT.lineH };
+}
+
+export function computeLayout(steps: Step[]): { items: StepLayout[]; height: number; width: number } {
     const items: StepLayout[] = [];
     let cursor = 0;
+    let width = W;
 
     for (const step of steps) {
         const isPrimary = step.kind === "primary";
@@ -67,7 +82,9 @@ export function computeLayout(steps: Step[]): { items: StepLayout[]; height: num
 
         const inH = step.inNode !== undefined ? wrap(step.inNode, SIDE_TEXT.maxChars).length * SIDE_TEXT.lineH + 14 : 0;
         const outH = step.outNode !== undefined ? wrap(step.outNode, SIDE_TEXT.maxChars).length * SIDE_TEXT.lineH + 14 : 0;
-        const slot = Math.max(h, inH, outH);
+        const comment = commentBlock(step);
+        if (comment) width = Math.max(width, comment.x + COMMENT_W);
+        const slot = Math.max(h, inH, outH, comment?.h ?? 0);
 
         const y = cursor + (slot - h) / 2;
         const centerY = y + h / 2;
@@ -80,10 +97,11 @@ export function computeLayout(steps: Step[]): { items: StepLayout[]; height: num
             h,
             inBox: sideBox(step.inNode, centerY),
             outBox: sideBox(step.outNode, centerY),
+            comment,
         });
 
         cursor += slot + GAP;
     }
 
-    return { items, height: Math.max(cursor - GAP, 1) };
+    return { items, height: Math.max(cursor - GAP, 1), width };
 }

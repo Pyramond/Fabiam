@@ -1,10 +1,10 @@
 import { useDiagram } from "../../context/DiagramContext.tsx";
-import {ActionIcon, Button, NumberInput, TextInput} from "@mantine/core";
+import { Button, NumberInput, TextInput } from "@mantine/core";
 import { ArcherContainer, ArcherElement } from 'react-archer';
 import LeftIcon from "../../assets/icons/left.svg?react";
 import RightIcon from "../../assets/icons/right.svg?react";
 import BinIcon from "../../assets/icons/bin.svg?react";
-import TextIcon from "../../assets/icons/text.svg?react";
+import CommentaryBtn from "./components/CommentaryBtn.tsx";
 
 
 export default function DiagramPreview() {
@@ -37,8 +37,6 @@ export default function DiagramPreview() {
                     ? "border-blue-200 border-t-blue-600"
                     : "border-neutral-200 border-t-neutral-400"}`}>
 
-                    <Button onClick={() => console.log(steps)}>dzd</Button>
-
                     <div className={"flex flex-row justify-between"}>
                         <NumberInput
                             className={"w-15"}
@@ -54,9 +52,7 @@ export default function DiagramPreview() {
                             }}
                         />
 
-                        <ActionIcon variant={"transparent"}>
-                            <TextIcon width={20} height={20} />
-                        </ActionIcon>
+                        <CommentaryBtn id={step.id} />
                     </div>
 
                     <TextInput
