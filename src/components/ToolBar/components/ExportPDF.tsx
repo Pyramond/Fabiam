@@ -1,6 +1,7 @@
-import {type ReactNode, useState} from "react";
-import {Menu} from "@mantine/core";
-import {useDiagram} from "../../../context/DiagramContext.tsx";
+import { type ReactNode, useState } from "react";
+import { Menu } from "@mantine/core";
+import { useDiagram } from "../../../context/DiagramContext.tsx";
+import PdfIcon from "../../../assets/icons/pdf.svg?react";
 
 export default function ExportPDF(): ReactNode {
 
@@ -19,5 +20,11 @@ export default function ExportPDF(): ReactNode {
         }
     }
 
-    return <Menu.Item disabled={pdfLoading} onClick={exportPdf}>PDF</Menu.Item>
+    return <Menu.Item
+        disabled={pdfLoading}
+        onClick={exportPdf}
+        leftSection={<PdfIcon width={20} height={20} />}
+    >
+        PDF
+    </Menu.Item>
 }

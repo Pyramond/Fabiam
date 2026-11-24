@@ -1,7 +1,7 @@
 import type { Diagram } from "../../types/diagram.types.ts";
 import {
-    W, CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, CYAN, BLUE, BLACK,
-    SIDE_TEXT, computeLayout, type TextStyle,
+    W, CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, BLUE, BLACK,
+    SIDE_TEXT, COMMENT_TEXT, computeLayout, type TextStyle,
 } from "../../utils/diagramLayout.ts";
 import { slugify } from "../../utils/slugify.ts";
 
@@ -30,10 +30,10 @@ function wrapToWidth(ctx: CanvasRenderingContext2D, text: string, maxWidth: numb
     return lines;
 }
 
-function drawLabel(ctx: CanvasRenderingContext2D, lines: string[], cx: number, cy: number, style: TextStyle, color: string) {
+function drawLabel(ctx: CanvasRenderingContext2D, lines: string[], cx: number, cy: number, style: TextStyle, color: string, align: CanvasTextAlign = "center") {
     ctx.fillStyle = color;
     ctx.font = `${style.bold ? "bold " : ""}${style.size}px ${FONT}`;
-    ctx.textAlign = "center";
+    ctx.textAlign = align;
     ctx.textBaseline = "alphabetic";
     const first = cy - ((lines.length - 1) * style.lineH) / 2 + style.size * 0.35;
     lines.forEach((line, i) => ctx.fillText(line, cx, first + i * style.lineH));
@@ -58,13 +58,22 @@ function drawArrow(ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: nu
     ctx.fill();
 }
 
-function drawBox(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string, stroke: string, lineWidth: number) {
+// Aligne la case sur la grille de pixels réels pour que les 4 bordures aient la même netteté.
+function drawBox(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, fill: string, stroke: string, lineWidth: number) {
+    const m = ctx.getTransform();
+    const devLw = Math.max(1, Math.round(lineWidth * SCALE));
+    const offset = devLw % 2 === 1 ? 0.5 : 0;
+    const snap = (v: number, origin: number) => (Math.round(v * SCALE + origin) + offset - origin) / SCALE;
+    const x1 = snap(x, m.e);
+    const y1 = snap(y, m.f);
+    const x2 = snap(x + w, m.e);
+    const y2 = snap(y + h, m.f);
     ctx.beginPath();
-    ctx.roundRect(x, y, w, h, r);
+    ctx.rect(x1, y1, x2 - x1, y2 - y1);
     ctx.fillStyle = fill;
     ctx.fill();
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = lineWidth;
+    ctx.lineWidth = devLw / SCALE;
     ctx.stroke();
 }
 
@@ -78,8 +87,8 @@ function renderDiagram(data: Diagram): HTMLCanvasElement {
     const descLines = data.description ? wrapToWidth(ctx, data.description, W) : [];
     const headerH = TITLE_SIZE + 6 + descLines.length * DESC_LINE_H + 16;
 
-    const { items, height: diagramH } = computeLayout(data.steps);
-    const width = W + PADDING * 2;
+    const { items, height: diagramH, width: diagramW } = computeLayout(data.steps);
+    const width = diagramW + PADDING * 2;
     const height = PADDING * 2 + headerH + diagramH;
 
     canvas.width = Math.ceil(width * SCALE);
@@ -103,25 +112,28 @@ function renderDiagram(data: Diagram): HTMLCanvasElement {
     const right = CX + BOX_W / 2;
 
     items.forEach((item, i) => {
-        const isPrimary = item.step.kind === "primary";
         const centerY = item.y + item.h / 2;
         const next = items[i + 1];
 
-        drawBox(ctx, left, item.y, BOX_W, item.h, isPrimary ? 6 : 0, isPrimary ? CYAN : "#FFFFFF", BLACK, isPrimary ? 1.5 : 0.8);
+        drawBox(ctx, left, item.y, BOX_W, item.h, "#FFFFFF", BLACK, 0.5);
         drawLabel(ctx, item.lines, CX, centerY, item.text, BLACK);
 
         if (next) drawArrow(ctx, CX, item.y + item.h, CX, next.y);
 
         if (item.inBox) {
-            drawBox(ctx, SIDE_IN_X, item.inBox.y, SIDE_W, item.inBox.h, 5, "#FFFFFF", BLACK, 0.8);
+            drawBox(ctx, SIDE_IN_X, item.inBox.y, SIDE_W, item.inBox.h, "#FFFFFF", BLACK, 0.5);
             drawLabel(ctx, item.inBox.lines, SIDE_IN_X + SIDE_W / 2, centerY, SIDE_TEXT, BLACK);
             drawArrow(ctx, SIDE_IN_X + SIDE_W, centerY, left, centerY);
         }
 
         if (item.outBox) {
-            drawBox(ctx, SIDE_OUT_X, item.outBox.y, SIDE_W, item.outBox.h, 5, BLUE, BLUE, 0.8);
-            drawLabel(ctx, item.outBox.lines, SIDE_OUT_X + SIDE_W / 2, centerY, SIDE_TEXT, "#FFFFFF");
+            drawBox(ctx, SIDE_OUT_X, item.outBox.y, SIDE_W, item.outBox.h, "#FFFFFF", BLUE, 0.5);
+            drawLabel(ctx, item.outBox.lines, SIDE_OUT_X + SIDE_W / 2, centerY, SIDE_TEXT, BLUE);
             drawArrow(ctx, right, centerY, SIDE_OUT_X, centerY, BLUE);
+        }
+
+        if (item.comment) {
+            drawLabel(ctx, item.comment.lines, item.comment.x, centerY, COMMENT_TEXT, BLACK, "left");
         }
     });
 

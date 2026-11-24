@@ -3,6 +3,7 @@ import { Menu } from "@mantine/core";
 import { useDiagram } from "../../../context/DiagramContext.tsx";
 import type { Diagram } from "../../../types/diagram.types.ts";
 import { slugify } from "../../../utils/slugify.ts";
+import JsonIcon from "../../../assets/icons/json.svg?react";
 
 export default function ExportJSON(): ReactNode {
 
@@ -19,5 +20,10 @@ export default function ExportJSON(): ReactNode {
         URL.revokeObjectURL(url);
     }
 
-    return <Menu.Item onClick={exportJSON}>JSON</Menu.Item>
+    return <Menu.Item
+        onClick={exportJSON}
+        leftSection={<JsonIcon width={20} height={20} />}
+    >
+        JSON
+    </Menu.Item>
 }

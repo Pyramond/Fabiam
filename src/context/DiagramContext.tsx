@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useState } from "react";
+import {createContext, type ReactNode, useContext, useEffect, useState} from "react";
 import type { Diagram, Step } from "../types/diagram.types.ts"
 
 type DiagramContextType = {
@@ -16,6 +16,9 @@ type DiagramContextType = {
     toggleInNode: (id: string) => void;
     toggleOutNode: (id: string) => void;
     loadDiagram: (diagram: Diagram) => void;
+    movePosition: (oldPose: number, newPose: number) => void;
+    updateCommentary: (id: string, commentary: string) => void;
+    removeCommentary: (id: string) => void;
 }
 
 const DiagramContext = createContext<DiagramContextType | null>(null);
@@ -25,6 +28,10 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
     const [title, setTitle] = useState<string>("");
     const [description, setDescription] = useState<string>("");
     const [steps, setSteps] = useState<Step[]>([]);
+
+    useEffect(() => {
+        addStep(crypto.randomUUID(), "Premier bloc", "primary");
+    }, [])
 
     function addStep(id: string, label:string, kind: "primary" | "secondary") {
         setSteps([...steps, {
@@ -72,8 +79,28 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         setSteps(diagram.steps);
     }
 
+    function movePosition(oldPos: number, newPos: number): void {
+        setSteps((prev) => {
+            const to = Math.max(0, Math.min(prev.length - 1, newPos));
+            if (oldPos < 0 || oldPos >= prev.length || oldPos === to) return prev;
+            const copy = [...prev];
+            const [moved] = copy.splice(oldPos, 1);
+            copy.splice(to, 0, moved);
+            return copy;
+        });
+    }
+
+    function updateCommentary(id: string, commentary: string) {
+        const value = commentary.trim() === "" ? undefined : commentary;
+        setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, commentary: value } : step)));
+    }
+
+    function removeCommentary(id: string) {
+        setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, commentary: undefined } : step)));
+    }
+
     return (
-        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode, loadDiagram }}>
+        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode, loadDiagram, movePosition, updateCommentary, removeCommentary }}>
             {children}
         </DiagramContext.Provider>
     )

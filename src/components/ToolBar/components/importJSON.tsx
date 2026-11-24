@@ -3,6 +3,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { useDiagram } from "../../../context/DiagramContext.tsx";
 import type { Diagram } from "../../../types/diagram.types.ts";
 import { parseDiagram } from "../../../utils/parseDiagram.ts";
+import ImportIcon from "../../../assets/icons/import.svg?react"
 
 export default function ImportJSON(): ReactNode {
 
@@ -32,7 +33,7 @@ export default function ImportJSON(): ReactNode {
 
     return <>
         <FileButton resetRef={resetRef} onChange={onFile} accept="application/json,.json">
-            {(props) => <Button {...props} variant={"light"}>Importer JSON</Button>}
+            {(props) => <Button {...props} variant={"light"} leftSection={<ImportIcon width={20} height={20} fill={"currentColor"} />}>Importer JSON</Button>}
         </FileButton>
 
         <Modal opened={error !== null} onClose={() => setError(null)} title="Import impossible" centered>
