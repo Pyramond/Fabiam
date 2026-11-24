@@ -1,7 +1,7 @@
 import { Document, Page, View, Text, Svg, Rect, Line, Polygon, G, StyleSheet } from "@react-pdf/renderer";
 import type { Diagram, Step } from "../../types/diagram.types.ts";
 import {
-    W, CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, CYAN, BLUE, BLACK,
+    W, CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, BLUE, BLACK,
     SIDE_TEXT, computeLayout, type TextStyle,
 } from "../../utils/diagramLayout.ts";
 
@@ -52,7 +52,6 @@ function DiagramSvg({ steps, width, height }: { steps: Step[]; width: number; he
     return (
         <Svg width={width} height={height} viewBox={`0 0 ${W} ${logicalH}`}>
             {items.map((item, i) => {
-                const isPrimary = item.step.kind === "primary";
                 const centerY = item.y + item.h / 2;
                 const next = items[i + 1];
 
@@ -63,11 +62,9 @@ function DiagramSvg({ steps, width, height }: { steps: Step[]; width: number; he
                             y={item.y}
                             width={BOX_W}
                             height={item.h}
-                            rx={isPrimary ? 6 : 0}
-                            ry={isPrimary ? 6 : 0}
-                            fill={isPrimary ? CYAN : "#FFFFFF"}
+                            fill="#FFFFFF"
                             stroke={BLACK}
-                            strokeWidth={isPrimary ? 1.5 : 0.8}
+                            strokeWidth={0.5}
                         />
                         <Label lines={item.lines} cx={CX} cy={centerY} style={item.text} color={BLACK} />
 
@@ -80,11 +77,9 @@ function DiagramSvg({ steps, width, height }: { steps: Step[]; width: number; he
                                     y={item.inBox.y}
                                     width={SIDE_W}
                                     height={item.inBox.h}
-                                    rx={5}
-                                    ry={5}
                                     fill="#FFFFFF"
                                     stroke={BLACK}
-                                    strokeWidth={0.8}
+                                    strokeWidth={0.5}
                                 />
                                 <Label lines={item.inBox.lines} cx={SIDE_IN_X + SIDE_W / 2} cy={centerY} style={SIDE_TEXT} color={BLACK} />
                                 <Arrow x1={SIDE_IN_X + SIDE_W} y1={centerY} x2={left} y2={centerY} />
@@ -98,13 +93,11 @@ function DiagramSvg({ steps, width, height }: { steps: Step[]; width: number; he
                                     y={item.outBox.y}
                                     width={SIDE_W}
                                     height={item.outBox.h}
-                                    rx={5}
-                                    ry={5}
-                                    fill={BLUE}
+                                    fill="#FFFFFF"
                                     stroke={BLUE}
-                                    strokeWidth={0.8}
+                                    strokeWidth={0.5}
                                 />
-                                <Label lines={item.outBox.lines} cx={SIDE_OUT_X + SIDE_W / 2} cy={centerY} style={SIDE_TEXT} color="#FFFFFF" />
+                                <Label lines={item.outBox.lines} cx={SIDE_OUT_X + SIDE_W / 2} cy={centerY} style={SIDE_TEXT} color={BLUE} />
                                 <Arrow x1={right} y1={centerY} x2={SIDE_OUT_X} y2={centerY} color={BLUE} />
                             </G>
                         )}
