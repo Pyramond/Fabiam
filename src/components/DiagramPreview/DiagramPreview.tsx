@@ -33,8 +33,9 @@ export default function DiagramPreview() {
                         onChange={(event) => updateStepLabel(step.id, event.currentTarget.value)}
                         size={"lg"}
                         styles={{ input: { textAlign: "center" } }}
+                        id={"tour-target-2"}
                     />
-                    <div className={"flex flex-row gap-1 w-full"}>
+                    <div className={"flex flex-row gap-1 w-full"} id={"tour-target-3"}>
                         <Button variant={"light"} className={"flex-1"} onClick={() => toggleInNode(step.id)}>Entrée</Button>
                         <Button variant={"light"} className={"flex-1"} onClick={() => toggleOutNode(step.id)}>Sortie</Button>
                     </div>

@@ -9,7 +9,7 @@ export default function ExportMenu(): ReactNode {
 
     const { steps } = useDiagram();
 
-    return <Menu shadow="md" width={200}>
+    return <Menu shadow="md" width={200} id={"tour-target-4"}>
         <Menu.Target>
             <Button disabled={steps.length === 0}>Exporter</Button>
         </Menu.Target>
