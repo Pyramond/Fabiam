@@ -1,6 +1,10 @@
 import { useDiagram } from "../../context/DiagramContext.tsx";
 import { Button, TextInput } from "@mantine/core";
 import { ArcherContainer, ArcherElement } from 'react-archer';
+import LeftIcon from "../../assets/icons/left.svg?react";
+import RightIcon from "../../assets/icons/right.svg?react";
+import BinIcon from "../../assets/icons/bin.svg?react";
+
 
 export default function DiagramPreview() {
 
@@ -36,10 +40,10 @@ export default function DiagramPreview() {
                         id={"tour-target-2"}
                     />
                     <div className={"flex flex-row gap-1 w-full"} id={"tour-target-3"}>
-                        <Button variant={"light"} className={"flex-1"} onClick={() => toggleInNode(step.id)}>Entrée</Button>
-                        <Button variant={"light"} className={"flex-1"} onClick={() => toggleOutNode(step.id)}>Sortie</Button>
+                        <Button variant={"light"} className={"flex-1"} onClick={() => toggleInNode(step.id)} leftSection={<LeftIcon width={20} height={20} />}>Entrée</Button>
+                        <Button variant={"light"} className={"flex-1"} onClick={() => toggleOutNode(step.id)} rightSection={<RightIcon width={20} height={20} />}>Sortie</Button>
                     </div>
-                    <Button variant={"light"} color={"red"} onClick={() => removeStep(step.id)}>Supprimer</Button>
+                    <Button variant={"light"} color={"red"} onClick={() => removeStep(step.id)} leftSection={<BinIcon width={20} height={20} />}>Supprimer</Button>
                 </div>
                 </ArcherElement>
                 <div>

@@ -1,5 +1,6 @@
-import {type ReactNode, useState} from "react";
-import {Button, Tour} from "@mantine/core";
+import { type ReactNode, useState } from "react";
+import { Button, Tour } from "@mantine/core";
+import BookIcon from "../../../assets/icons/book.svg?react"
 
 export default function TourBtn(): ReactNode {
 
@@ -11,6 +12,7 @@ export default function TourBtn(): ReactNode {
         <Button
             variant={"light"}
             onClick={() => { setStep(0); setActive(true); }}
+            leftSection={<BookIcon width={20} height={20} fill={"currentColor"} />}
         >
             Guide
         </Button>

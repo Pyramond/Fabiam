@@ -4,6 +4,7 @@ import {useDiagram} from "../../../context/DiagramContext.tsx";
 import ExportPDF from "./ExportPDF.tsx";
 import ExportJSON from "./ExportJSON.tsx";
 import ExportPNG from "./ExportPNG.tsx";
+import ExportIcon from "../../../assets/icons/export.svg?react"
 
 export default function ExportMenu(): ReactNode {
 
@@ -11,7 +12,12 @@ export default function ExportMenu(): ReactNode {
 
     return <Menu shadow="md" width={200} id={"tour-target-4"}>
         <Menu.Target>
-            <Button disabled={steps.length === 0}>Exporter</Button>
+            <Button
+                disabled={steps.length === 0}
+                leftSection={<ExportIcon width={20} height={20} fill={"currentColor"} />}
+            >
+                Exporter
+            </Button>
         </Menu.Target>
 
         <Menu.Dropdown>
