@@ -16,6 +16,7 @@ type DiagramContextType = {
     toggleInNode: (id: string) => void;
     toggleOutNode: (id: string) => void;
     loadDiagram: (diagram: Diagram) => void;
+    movePosition: (oldPose: number, newPose: number) => void;
 }
 
 const DiagramContext = createContext<DiagramContextType | null>(null);
@@ -76,8 +77,19 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         setSteps(diagram.steps);
     }
 
+    function movePosition(oldPos: number, newPos: number): void {
+        setSteps((prev) => {
+            const to = Math.max(0, Math.min(prev.length - 1, newPos));
+            if (oldPos < 0 || oldPos >= prev.length || oldPos === to) return prev;
+            const copy = [...prev];
+            const [moved] = copy.splice(oldPos, 1);
+            copy.splice(to, 0, moved);
+            return copy;
+        });
+    }
+
     return (
-        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode, loadDiagram }}>
+        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode, loadDiagram, movePosition }}>
             {children}
         </DiagramContext.Provider>
     )
