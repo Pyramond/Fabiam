@@ -4,11 +4,11 @@ import type { Diagram } from "../../types/diagram.types.ts";
 import { slugify } from "../../utils/slugify.ts";
 
 export async function downloadDiagramPdf(data: Diagram) {
-    const blob = await pdf(<DiagramPdf data={data} />).toBlob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${slugify(data.title) || "diagramme"}.pdf`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const blob = await pdf(<DiagramPdf data={data} />).toBlob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${slugify(data.title) || "diagramme"}.pdf`;
+  a.click();
+  URL.revokeObjectURL(url);
 }

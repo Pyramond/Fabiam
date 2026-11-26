@@ -1,15 +1,15 @@
 export type Step = {
-    id: string;
-    label: string;
-    kind: "primary" | "secondary"
-    inNode?: string;
-    outNode?: string;
-    parameter?: string;
+  id: string;
+  label: string;
+  kind: "primary" | "secondary";
+  inNode?: string;
+  outNode?: string;
+  parameter?: string;
 };
 export type Branch = { label: string; result: string };
 export type Diagram = {
-    title: string;
-    description: string;
-    steps: Step[];
-    branches?: Branch[];
+  title: string;
+  description: string;
+  steps: Step[];
+  branches?: Branch[];
 };

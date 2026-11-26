@@ -1,6 +1,6 @@
 import { useDiagram } from "../../context/DiagramContext.tsx";
 import { Button, TextInput } from "@mantine/core";
-import { ArcherContainer, ArcherElement } from 'react-archer';
+import { ArcherContainer, ArcherElement } from "react-archer";
 import LeftIcon from "../../assets/icons/left.svg?react";
 import RightIcon from "../../assets/icons/right.svg?react";
 import BinIcon from "../../assets/icons/bin.svg?react";
@@ -8,49 +8,93 @@ import ParameterBtn from "./components/ParameterBtn.tsx";
 import PositionMove from "./components/PositionMove.tsx";
 import InOutBlock from "./components/InOutBlock.tsx";
 
-
 export default function DiagramPreview() {
+  const { steps, updateStepLabel, removeStep, toggleInNode, toggleOutNode } =
+    useDiagram();
 
-    const { steps, updateStepLabel, removeStep, toggleInNode, toggleOutNode } = useDiagram();
+  return (
+    <ArcherContainer className={"m-10"}>
+      {steps.map((step, index) => (
+        <div
+          key={step.id}
+          className={
+            "grid grid-cols-[11rem_15rem_11rem] items-center gap-5 mb-15"
+          }
+        >
+          <div>
+            {" "}
+            <InOutBlock step={step} side={"in"} />{" "}
+          </div>
 
-    return <ArcherContainer className={"m-10"}>
-        {steps.map((step,index) => (
-            <div key={step.id} className={"grid grid-cols-[11rem_15rem_11rem] items-center gap-5 mb-15"}>
+          <ArcherElement
+            id={step.id}
+            relations={
+              index < steps.length - 1
+                ? [{ targetId: steps[index + 1].id }]
+                : []
+            }
+          >
+            <div
+              className={`w-60 flex flex-col justify-center gap-2 rounded-xl border border-t-4 bg-white p-3 shadow-sm ${
+                step.kind === "primary"
+                  ? "border-blue-200 border-t-blue-600"
+                  : "border-neutral-200 border-t-neutral-400"
+              }`}
+            >
+              <div className={"flex flex-row justify-between"}>
+                <PositionMove index={index} />
+                <ParameterBtn id={step.id} />
+              </div>
 
-                <div> <InOutBlock step={step} side={"in"} /> </div>
-
-                <ArcherElement
-                    id={step.id}
-                    relations={index < steps.length - 1 ? [ { targetId: steps[index + 1].id } ] : []}
+              <TextInput
+                variant="unstyled"
+                value={step.label}
+                onChange={(event) =>
+                  updateStepLabel(step.id, event.currentTarget.value)
+                }
+                size={"lg"}
+                styles={{ input: { textAlign: "center" } }}
+                id={"tour-target-2"}
+              />
+              <div
+                className={"flex flex-row gap-1 w-full"}
+                id={"tour-target-3"}
+              >
+                <Button
+                  variant={"light"}
+                  className={"flex-1"}
+                  onClick={() => toggleInNode(step.id)}
+                  leftSection={<LeftIcon width={20} height={20} />}
                 >
-                <div className={`w-60 flex flex-col justify-center gap-2 rounded-xl border border-t-4 bg-white p-3 shadow-sm ${step.kind === "primary"
-                    ? "border-blue-200 border-t-blue-600"
-                    : "border-neutral-200 border-t-neutral-400"}`}>
-
-                    <div className={"flex flex-row justify-between"}>
-                        <PositionMove index={index} />
-                        <ParameterBtn id={step.id} />
-                    </div>
-
-                    <TextInput
-                        variant="unstyled"
-                        value={step.label}
-                        onChange={(event) => updateStepLabel(step.id, event.currentTarget.value)}
-                        size={"lg"}
-                        styles={{ input: { textAlign: "center" } }}
-                        id={"tour-target-2"}
-                    />
-                    <div className={"flex flex-row gap-1 w-full"} id={"tour-target-3"}>
-                        <Button variant={"light"} className={"flex-1"} onClick={() => toggleInNode(step.id)} leftSection={<LeftIcon width={20} height={20} />}>Entrée</Button>
-                        <Button variant={"light"} className={"flex-1"} onClick={() => toggleOutNode(step.id)} rightSection={<RightIcon width={20} height={20} />}>Sortie</Button>
-                    </div>
-                    <Button variant={"light"} color={"red"} onClick={() => removeStep(step.id)} leftSection={<BinIcon width={20} height={20} />} id={"tour-target-6"}>Supprimer</Button>
-                </div>
-                </ArcherElement>
-
-                <div> <InOutBlock step={step} side={"out"} /> </div>
-
+                  Entrée
+                </Button>
+                <Button
+                  variant={"light"}
+                  className={"flex-1"}
+                  onClick={() => toggleOutNode(step.id)}
+                  rightSection={<RightIcon width={20} height={20} />}
+                >
+                  Sortie
+                </Button>
+              </div>
+              <Button
+                variant={"light"}
+                color={"red"}
+                onClick={() => removeStep(step.id)}
+                leftSection={<BinIcon width={20} height={20} />}
+                id={"tour-target-6"}
+              >
+                Supprimer
+              </Button>
             </div>
-        ))}
+          </ArcherElement>
+
+          <div>
+            {" "}
+            <InOutBlock step={step} side={"out"} />{" "}
+          </div>
+        </div>
+      ))}
     </ArcherContainer>
+  );
 }
