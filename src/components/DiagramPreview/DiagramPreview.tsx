@@ -6,30 +6,19 @@ import RightIcon from "../../assets/icons/right.svg?react";
 import BinIcon from "../../assets/icons/bin.svg?react";
 import ParameterBtn from "./components/ParameterBtn.tsx";
 import PositionMove from "./components/PositionMove.tsx";
+import InOutBlock from "./components/InOutBlock.tsx";
 
 
 export default function DiagramPreview() {
 
-    const { steps, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode } = useDiagram();
+    const { steps, updateStepLabel, removeStep, toggleInNode, toggleOutNode } = useDiagram();
 
     return <ArcherContainer className={"m-10"}>
         {steps.map((step,index) => (
             <div key={step.id} className={"grid grid-cols-[11rem_15rem_11rem] items-center gap-5 mb-15"}>
-                <div>
 
-                {step.inNode !== undefined && <div className={"w-44 rounded-lg border border-dashed border-emerald-500 bg-emerald-50 px-2 py-1 shadow-sm"}>
-                    <span className={"block text-center text-[10px] font-semibold uppercase tracking-wider text-emerald-700"}>Entrée</span>
-                    <TextInput
-                        variant="unstyled"
-                        value={step.inNode}
-                        onChange={(event) => updateInNode(event.currentTarget.value, step.id)}
-                        size={"sm"}
-                        placeholder={"Entrée…"}
-                        styles={{ input: { textAlign: "center", fontWeight: 500 } }}
-                    />
-                </div>}
+                <div> <InOutBlock step={step} side={"in"} /> </div>
 
-                </div>
                 <ArcherElement
                     id={step.id}
                     relations={index < steps.length - 1 ? [ { targetId: steps[index + 1].id } ] : []}
@@ -58,21 +47,9 @@ export default function DiagramPreview() {
                     <Button variant={"light"} color={"red"} onClick={() => removeStep(step.id)} leftSection={<BinIcon width={20} height={20} />} id={"tour-target-6"}>Supprimer</Button>
                 </div>
                 </ArcherElement>
-                <div>
 
-                {step.outNode !== undefined && <div className={"w-44 rounded-lg border border-dashed border-amber-500 bg-amber-50 px-2 py-1 shadow-sm"}>
-                    <span className={"block text-center text-[10px] font-semibold uppercase tracking-wider text-amber-700"}>Sortie</span>
-                    <TextInput
-                        variant="unstyled"
-                        value={step.outNode}
-                        onChange={(event) => updateOutNode(event.currentTarget.value, step.id)}
-                        size={"sm"}
-                        placeholder={"Sortie…"}
-                        styles={{ input: { textAlign: "center", fontWeight: 500 } }}
-                    />
-                </div>}
+                <div> <InOutBlock step={step} side={"out"} /> </div>
 
-                </div>
             </div>
         ))}
     </ArcherContainer>
