@@ -6,24 +6,27 @@ import { slugify } from "../../../utils/slugify.ts";
 import JsonIcon from "../../../assets/icons/json.svg?react";
 
 export default function ExportJSON(): ReactNode {
+  const { title, description, steps } = useDiagram();
 
-    const { title, description, steps } = useDiagram();
+  function exportJSON() {
+    const data: Diagram = { title, description, steps };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${slugify(title) || "diagramme"}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 
-    function exportJSON() {
-        const data: Diagram = { title, description, steps };
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${slugify(title) || "diagramme"}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-    }
-
-    return <Menu.Item
-        onClick={exportJSON}
-        leftSection={<JsonIcon width={20} height={20} />}
+  return (
+    <Menu.Item
+      onClick={exportJSON}
+      leftSection={<JsonIcon width={20} height={20} />}
     >
-        JSON
+      JSON
     </Menu.Item>
+  );
 }
