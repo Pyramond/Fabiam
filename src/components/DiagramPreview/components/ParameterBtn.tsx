@@ -4,31 +4,31 @@ import TextIcon from "../../../assets/icons/text.svg?react";
 import { useDisclosure } from "@mantine/hooks";
 import {useDiagram} from "../../../context/DiagramContext.tsx";
 
-export default function CommentaryBtn({ id }: { id:string }): ReactNode {
+export default function ParameterBtn({ id }: { id:string }): ReactNode {
 
     const [opened, { open, close }] = useDisclosure(false);
-    const [commentary, setCommentary] = useState<string>("");
-    const { updateCommentary, removeCommentary } = useDiagram();
+    const [parameter, setParameter] = useState<string>("");
+    const { updateParameter, removeParameter } = useDiagram();
 
     function handleDelete() {
-        removeCommentary(id);
-        setCommentary("");
+        removeParameter(id);
+        setParameter("");
         close();
     }
 
     function handleValidate() {
-        updateCommentary(id, commentary);
+        updateParameter(id, parameter);
         close();
     }
 
     return <>
 
-        <Modal opened={opened} onClose={close} title="Ajouter un commentaire">
+        <Modal opened={opened} onClose={close} title="Ajouter un paramètre">
 
             <TextInput
-                label={"Ajouter un commentaire"}
-                value={commentary}
-                onChange={(event) => setCommentary(event.currentTarget.value)}
+                label={"Ajouter un paramètre"}
+                value={parameter}
+                onChange={(event) => setParameter(event.currentTarget.value)}
             />
 
             <div className={"flex flex-row gap-2 mt-2 justify-end"}>
@@ -39,7 +39,7 @@ export default function CommentaryBtn({ id }: { id:string }): ReactNode {
         </Modal>
 
 
-        <ActionIcon variant={`${commentary === "" ? "transparent" : "outline"}`} onClick={open} id={"tour-target-5"}>
+        <ActionIcon variant={`${parameter === "" ? "transparent" : "outline"}`} onClick={open} id={"tour-target-5"}>
             <TextIcon width={20} height={20} />
         </ActionIcon>
     </>

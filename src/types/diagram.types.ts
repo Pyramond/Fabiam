@@ -4,7 +4,7 @@ export type Step = {
     kind: "primary" | "secondary"
     inNode?: string;
     outNode?: string;
-    commentary?: string;
+    parameter?: string;
 };
 export type Branch = { label: string; result: string };
 export type Diagram = {

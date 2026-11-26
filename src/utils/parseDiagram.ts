@@ -39,8 +39,8 @@ export function parseDiagram(text: string): Diagram {
         const outNode = optionalString(value.outNode, `${where}.outNode`);
         if (inNode !== undefined) step.inNode = inNode;
         if (outNode !== undefined) step.outNode = outNode;
-        const commentary = optionalString(value.commentary, `${where}.commentary`);
-        if (commentary !== undefined) step.commentary = commentary;
+        const parameter = optionalString(value.parameter, `${where}.parameter`);
+        if (parameter !== undefined) step.parameter = parameter;
         return step;
     });
 

@@ -1,7 +1,7 @@
 import type { Diagram } from "../../types/diagram.types.ts";
 import {
     W, CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, BLUE, BLACK,
-    SIDE_TEXT, COMMENT_TEXT, computeLayout, type TextStyle,
+    SIDE_TEXT, PARAMETER_TEXT, computeLayout, type TextStyle,
 } from "../../utils/diagramLayout.ts";
 import { slugify } from "../../utils/slugify.ts";
 
@@ -132,8 +132,8 @@ function renderDiagram(data: Diagram): HTMLCanvasElement {
             drawArrow(ctx, right, centerY, SIDE_OUT_X, centerY);
         }
 
-        if (item.comment) {
-            drawLabel(ctx, item.comment.lines, item.comment.x, centerY, COMMENT_TEXT, BLUE, "left");
+        if (item.parameter) {
+            drawLabel(ctx, item.parameter.lines, item.parameter.x, centerY, PARAMETER_TEXT, BLUE, "left");
         }
     });
 

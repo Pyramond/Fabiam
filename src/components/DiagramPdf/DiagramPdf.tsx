@@ -2,7 +2,7 @@ import { Document, Page, View, Text, Svg, Rect, Line, Polygon, G, StyleSheet } f
 import type { Diagram, Step } from "../../types/diagram.types.ts";
 import {
     CX, BOX_W, SIDE_W, SIDE_IN_X, SIDE_OUT_X, BLUE, BLACK,
-    SIDE_TEXT, COMMENT_TEXT, computeLayout, type TextStyle,
+    SIDE_TEXT, PARAMETER_TEXT, computeLayout, type TextStyle,
 } from "../../utils/diagramLayout.ts";
 
 const A4_W = 595.28;
@@ -86,8 +86,8 @@ function DiagramSvg({ steps, width, height }: { steps: Step[]; width: number; he
                             </G>
                         )}
 
-                        {item.comment && (
-                            <Label lines={item.comment.lines} cx={item.comment.x} cy={centerY} style={COMMENT_TEXT} color={BLUE} anchor="start" />
+                        {item.parameter && (
+                            <Label lines={item.parameter.lines} cx={item.parameter.x} cy={centerY} style={PARAMETER_TEXT} color={BLUE} anchor="start" />
                         )}
                     </G>
                 );

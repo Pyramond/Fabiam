@@ -4,7 +4,7 @@ import { ArcherContainer, ArcherElement } from 'react-archer';
 import LeftIcon from "../../assets/icons/left.svg?react";
 import RightIcon from "../../assets/icons/right.svg?react";
 import BinIcon from "../../assets/icons/bin.svg?react";
-import CommentaryBtn from "./components/CommentaryBtn.tsx";
+import ParameterBtn from "./components/ParameterBtn.tsx";
 import PositionMove from "./components/PositionMove.tsx";
 
 
@@ -40,7 +40,7 @@ export default function DiagramPreview() {
 
                     <div className={"flex flex-row justify-between"}>
                         <PositionMove index={index} />
-                        <CommentaryBtn id={step.id} />
+                        <ParameterBtn id={step.id} />
                     </div>
 
                     <TextInput

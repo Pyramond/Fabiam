@@ -31,7 +31,7 @@ export default function TourBtn(): ReactNode {
                 Changer la position du bloc
             </Tour.Step>
             <Tour.Step target="#tour-target-5" title="Étape 5">
-                Ajouter un commentaire
+                Ajouter un paramètre
             </Tour.Step>
             <Tour.Step target="#tour-target-6" title="Étape 6">
                 Supprimer un bloc

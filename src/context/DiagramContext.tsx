@@ -17,8 +17,8 @@ type DiagramContextType = {
     toggleOutNode: (id: string) => void;
     loadDiagram: (diagram: Diagram) => void;
     movePosition: (oldPose: number, newPose: number) => void;
-    updateCommentary: (id: string, commentary: string) => void;
-    removeCommentary: (id: string) => void;
+    updateParameter: (id: string, parameter: string) => void;
+    removeParameter: (id: string) => void;
 }
 
 const DiagramContext = createContext<DiagramContextType | null>(null);
@@ -90,17 +90,17 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         });
     }
 
-    function updateCommentary(id: string, commentary: string) {
-        const value = commentary.trim() === "" ? undefined : commentary;
-        setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, commentary: value } : step)));
+    function updateParameter(id: string, parameter: string) {
+        const value = parameter.trim() === "" ? undefined : parameter;
+        setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, parameter: value } : step)));
     }
 
-    function removeCommentary(id: string) {
-        setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, commentary: undefined } : step)));
+    function removeParameter(id: string) {
+        setSteps((prev) => prev.map((step) => (step.id === id ? { ...step, parameter: undefined } : step)));
     }
 
     return (
-        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode, loadDiagram, movePosition, updateCommentary, removeCommentary }}>
+        <DiagramContext.Provider value={{ title, description, steps, setTitle, setDescription, addStep, removeLastStep, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode, loadDiagram, movePosition, updateParameter, removeParameter }}>
             {children}
         </DiagramContext.Provider>
     )
