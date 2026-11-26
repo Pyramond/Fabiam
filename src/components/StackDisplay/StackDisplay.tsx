@@ -7,7 +7,6 @@ import MantineLogo from "../../assets/logos/mantine.svg?react";
 import ViteLogo from "../../assets/logos/vite.svg?react";
 import ReactRouterLogo from "../../assets/logos/reactrouter.svg?react";
 import VercelLogo from "../../assets/logos/vercel.svg?react";
-import SvglLogo from "../../assets/logos/svgl.svg?react";
 import NpmLogo from "../../assets/logos/npm.svg?react";
 
 export default function StackDisplay(): ReactNode {
@@ -63,11 +62,6 @@ export default function StackDisplay(): ReactNode {
             name={"Vercel"}
             version={"/"}
             icon={<VercelLogo width={HEIGHT} height={HEIGHT} />}
-          />
-          <StackRow
-            name={"Svgl"}
-            version={"/"}
-            icon={<SvglLogo width={HEIGHT} height={HEIGHT} />}
           />
         </Table.Tbody>
       </Table>
