@@ -1,8 +1,8 @@
-import {type ReactNode, useState} from "react";
-import {ActionIcon, Button, Modal, TextInput} from "@mantine/core";
-import TextIcon from "../../../assets/icons/text.svg?react";
+import { type ReactNode, useState } from "react";
+import { ActionIcon, Button, Modal, TextInput } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import {useDiagram} from "../../../context/DiagramContext.tsx";
+import { useDiagram } from "../../../context/DiagramContext.tsx";
+import WriteIcon from "../../../assets/icons/write.svg?react";
 
 export default function ParameterBtn({ id }: { id:string }): ReactNode {
 
@@ -40,7 +40,7 @@ export default function ParameterBtn({ id }: { id:string }): ReactNode {
 
 
         <ActionIcon variant={`${parameter === "" ? "transparent" : "outline"}`} onClick={open} id={"tour-target-5"}>
-            <TextIcon width={20} height={20} />
+            <WriteIcon width={20} height={20} />
         </ActionIcon>
     </>
 }
