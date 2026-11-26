@@ -1,15 +1,16 @@
 import { useDiagram } from "../../context/DiagramContext.tsx";
-import { Button, NumberInput, TextInput } from "@mantine/core";
+import { Button, TextInput } from "@mantine/core";
 import { ArcherContainer, ArcherElement } from 'react-archer';
 import LeftIcon from "../../assets/icons/left.svg?react";
 import RightIcon from "../../assets/icons/right.svg?react";
 import BinIcon from "../../assets/icons/bin.svg?react";
 import CommentaryBtn from "./components/CommentaryBtn.tsx";
+import PositionMove from "./components/PositionMove.tsx";
 
 
 export default function DiagramPreview() {
 
-    const { steps, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode, movePosition } = useDiagram()
+    const { steps, updateStepLabel, removeStep, updateInNode, updateOutNode, toggleInNode, toggleOutNode } = useDiagram();
 
     return <ArcherContainer className={"m-10"}>
         {steps.map((step,index) => (
@@ -38,21 +39,7 @@ export default function DiagramPreview() {
                     : "border-neutral-200 border-t-neutral-400"}`}>
 
                     <div className={"flex flex-row justify-between"}>
-                        <NumberInput
-                            className={"w-15"}
-                            min={1}
-                            max={steps.length}
-                            allowDecimal={false}
-                            clampBehavior={"strict"}
-                            size={"sm"}
-                            value={index + 1}
-                            onChange={(value) => {
-                                if (typeof value !== "number") return;
-                                movePosition(index, value - 1);
-                            }}
-                            id={"tour-target-4"}
-                        />
-
+                        <PositionMove index={index} />
                         <CommentaryBtn id={step.id} />
                     </div>
 
