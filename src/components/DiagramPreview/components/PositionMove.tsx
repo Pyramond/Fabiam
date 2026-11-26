@@ -21,7 +21,7 @@ export default function PositionMove({ index }: { index: number }): ReactNode {
 
     return <div className={"flex flex-row items-center justify-center gap-1"}>
         <NumberInput
-            className={"w-15"}
+            className={"w-8.5"}
             min={1}
             max={steps.length}
             allowDecimal={false}
