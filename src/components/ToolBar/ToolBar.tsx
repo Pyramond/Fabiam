@@ -10,7 +10,7 @@ export default function ToolBar(): ReactNode {
   const { addStep } = useDiagram();
 
   return (
-    <div className={"flex flex-col gap-1"}>
+    <div className={"flex flex-col gap-1 sticky top-0 z-10 p-3"}>
       <div className={"flex flex-row gap-1 justify-center"}>
         <div id={"tour-target-1"} className={"flex flex-row gap-1"}>
           <Button
