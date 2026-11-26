@@ -11,6 +11,8 @@ const FONT = "Helvetica, Arial, sans-serif";
 const TITLE_SIZE = 14;
 const DESC_SIZE = 9;
 const DESC_LINE_H = 12;
+// Espace entre le texte d'une entrée/sortie et sa flèche.
+const LABEL_GAP = 3;
 
 function wrapToWidth(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
     const lines: string[] = [];
@@ -121,19 +123,17 @@ function renderDiagram(data: Diagram): HTMLCanvasElement {
         if (next) drawArrow(ctx, CX, item.y + item.h, CX, next.y);
 
         if (item.inBox) {
-            drawBox(ctx, SIDE_IN_X, item.inBox.y, SIDE_W, item.inBox.h, "#FFFFFF", BLACK, 0.5);
-            drawLabel(ctx, item.inBox.lines, SIDE_IN_X + SIDE_W / 2, centerY, SIDE_TEXT, BLACK);
+            drawLabel(ctx, item.inBox.lines, SIDE_IN_X + SIDE_W - LABEL_GAP, centerY, SIDE_TEXT, BLACK, "right");
             drawArrow(ctx, SIDE_IN_X + SIDE_W, centerY, left, centerY);
         }
 
         if (item.outBox) {
-            drawBox(ctx, SIDE_OUT_X, item.outBox.y, SIDE_W, item.outBox.h, "#FFFFFF", BLUE, 0.5);
-            drawLabel(ctx, item.outBox.lines, SIDE_OUT_X + SIDE_W / 2, centerY, SIDE_TEXT, BLUE);
-            drawArrow(ctx, right, centerY, SIDE_OUT_X, centerY, BLUE);
+            drawLabel(ctx, item.outBox.lines, SIDE_OUT_X + LABEL_GAP, centerY, SIDE_TEXT, BLACK, "left");
+            drawArrow(ctx, right, centerY, SIDE_OUT_X, centerY);
         }
 
         if (item.comment) {
-            drawLabel(ctx, item.comment.lines, item.comment.x, centerY, COMMENT_TEXT, BLACK, "left");
+            drawLabel(ctx, item.comment.lines, item.comment.x, centerY, COMMENT_TEXT, BLUE, "left");
         }
     });
 

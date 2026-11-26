@@ -9,8 +9,10 @@ const A4_W = 595.28;
 const A4_H = 841.89;
 const PAGE_PADDING = 30;
 const HEADER_H = 50;
+// Espace entre le texte d'une entrée/sortie et sa flèche.
+const LABEL_GAP = 3;
 
-function Label({ lines, cx, cy, style, color, anchor = "middle" }: { lines: string[]; cx: number; cy: number; style: TextStyle; color: string; anchor?: "start" | "middle" }) {
+function Label({ lines, cx, cy, style, color, anchor = "middle" }: { lines: string[]; cx: number; cy: number; style: TextStyle; color: string; anchor?: "start" | "middle" | "end" }) {
     const first = cy - ((lines.length - 1) * style.lineH) / 2 + style.size * 0.35;
     return (
         <>
@@ -72,38 +74,20 @@ function DiagramSvg({ steps, width, height }: { steps: Step[]; width: number; he
 
                         {item.inBox && (
                             <G>
-                                <Rect
-                                    x={SIDE_IN_X}
-                                    y={item.inBox.y}
-                                    width={SIDE_W}
-                                    height={item.inBox.h}
-                                    fill="#FFFFFF"
-                                    stroke={BLACK}
-                                    strokeWidth={0.5}
-                                />
-                                <Label lines={item.inBox.lines} cx={SIDE_IN_X + SIDE_W / 2} cy={centerY} style={SIDE_TEXT} color={BLACK} />
+                                <Label lines={item.inBox.lines} cx={SIDE_IN_X + SIDE_W - LABEL_GAP} cy={centerY} style={SIDE_TEXT} color={BLACK} anchor="end" />
                                 <Arrow x1={SIDE_IN_X + SIDE_W} y1={centerY} x2={left} y2={centerY} />
                             </G>
                         )}
 
                         {item.outBox && (
                             <G>
-                                <Rect
-                                    x={SIDE_OUT_X}
-                                    y={item.outBox.y}
-                                    width={SIDE_W}
-                                    height={item.outBox.h}
-                                    fill="#FFFFFF"
-                                    stroke={BLUE}
-                                    strokeWidth={0.5}
-                                />
-                                <Label lines={item.outBox.lines} cx={SIDE_OUT_X + SIDE_W / 2} cy={centerY} style={SIDE_TEXT} color={BLUE} />
-                                <Arrow x1={right} y1={centerY} x2={SIDE_OUT_X} y2={centerY} color={BLUE} />
+                                <Label lines={item.outBox.lines} cx={SIDE_OUT_X + LABEL_GAP} cy={centerY} style={SIDE_TEXT} color={BLACK} anchor="start" />
+                                <Arrow x1={right} y1={centerY} x2={SIDE_OUT_X} y2={centerY} />
                             </G>
                         )}
 
                         {item.comment && (
-                            <Label lines={item.comment.lines} cx={item.comment.x} cy={centerY} style={COMMENT_TEXT} color={BLACK} anchor="start" />
+                            <Label lines={item.comment.lines} cx={item.comment.x} cy={centerY} style={COMMENT_TEXT} color={BLUE} anchor="start" />
                         )}
                     </G>
                 );
