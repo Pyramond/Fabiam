@@ -9,7 +9,9 @@ export default function Sources(): ReactNode {
         Sources
       </Title>
 
-      <Text>Bibliothèques, outils et ressources graphiques utilisés par Fabiam</Text>
+      <Text>
+        Bibliothèques, outils et ressources graphiques utilisés par Fabiam
+      </Text>
 
       <StackDisplay />
 
