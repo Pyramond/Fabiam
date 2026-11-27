@@ -1,10 +1,4 @@
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 import type { Diagram, Step } from "../types/diagram.types.ts";
 
 type DiagramContextType = {
@@ -32,11 +26,9 @@ const DiagramContext = createContext<DiagramContextType | null>(null);
 export function DiagramContextProvider({ children }: { children: ReactNode }) {
   const [title, setTitle] = useState<string>("");
   const [description, setDescription] = useState<string>("");
-  const [steps, setSteps] = useState<Step[]>([]);
-
-  useEffect(() => {
-    addStep(crypto.randomUUID(), "Premier bloc", "primary");
-  }, []);
+  const [steps, setSteps] = useState<Step[]>(() => [
+    { id: crypto.randomUUID(), label: "Premier bloc", kind: "primary" },
+  ]);
 
   function addStep(id: string, label: string, kind: "primary" | "secondary") {
     setSteps([
