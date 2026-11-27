@@ -84,3 +84,9 @@ describe("Testing errors", () => {
     }).toThrow("steps[0].kind doit valoir « primary » ou « secondary ».");
   });
 });
+
+describe("Testing successfully", () => {
+  test("Return Diagram object from JSON diagram", () => {
+    expect(parseDiagram(JSON.stringify(DATA))).toEqual(DATA);
+  });
+});
