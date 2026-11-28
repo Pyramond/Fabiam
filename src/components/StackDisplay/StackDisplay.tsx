@@ -8,6 +8,8 @@ import ViteLogo from "../../assets/logos/vite.svg?react";
 import ReactRouterLogo from "../../assets/logos/reactrouter.svg?react";
 import VercelLogo from "../../assets/logos/vercel.svg?react";
 import NpmLogo from "../../assets/logos/npm.svg?react";
+import GitHubLogo from "../../assets/logos/github.svg?react";
+import VitestLogo from "../../assets/logos/vitest.svg?react";
 
 export default function StackDisplay(): ReactNode {
   const HEIGHT: number = 30;
@@ -59,9 +61,29 @@ export default function StackDisplay(): ReactNode {
             icon={<NpmLogo width={HEIGHT} height={HEIGHT} />}
           />
           <StackRow
+            name={"Husky"}
+            version={"9.1.7"}
+            icon={<NpmLogo width={HEIGHT} height={HEIGHT} />}
+          />
+          <StackRow
+            name={"Commitlint"}
+            version={"21.3.0"}
+            icon={<NpmLogo width={HEIGHT} height={HEIGHT} />}
+          />
+          <StackRow
+            name={"Vitest"}
+            version={"5.1.2"}
+            icon={<VitestLogo width={HEIGHT} height={HEIGHT} />}
+          />
+          <StackRow
             name={"Vercel"}
             version={"/"}
             icon={<VercelLogo width={HEIGHT} height={HEIGHT} />}
+          />
+          <StackRow
+            name={"GitHub Actions"}
+            version={"/"}
+            icon={<GitHubLogo width={HEIGHT} height={HEIGHT} />}
           />
         </Table.Tbody>
       </Table>
