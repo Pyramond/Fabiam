@@ -13,4 +13,5 @@ export type Diagram = {
   description: string;
   steps: Step[];
   branches?: Branch[];
+  enableDays?: boolean;
 };

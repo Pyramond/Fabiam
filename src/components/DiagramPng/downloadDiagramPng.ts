@@ -10,6 +10,10 @@ import {
   BLACK,
   SIDE_TEXT,
   PARAMETER_TEXT,
+  DAY_W,
+  DAY_TEXT,
+  BRACE_W,
+  bracePath,
   computeLayout,
   type TextStyle,
 } from "../../utils/diagramLayout.ts";
@@ -140,7 +144,9 @@ function renderDiagram(data: Diagram): HTMLCanvasElement {
     items,
     height: diagramH,
     width: diagramW,
-  } = computeLayout(data.steps);
+    offsetX,
+    days,
+  } = computeLayout(data.steps, data.enableDays);
   const width = diagramW + PADDING * 2;
   const height = PADDING * 2 + headerH + diagramH;
 
@@ -162,6 +168,25 @@ function renderDiagram(data: Diagram): HTMLCanvasElement {
   );
 
   ctx.translate(PADDING, PADDING + headerH);
+
+  const braceX = DAY_W - 6;
+  days.forEach((group) => {
+    ctx.strokeStyle = BLUE;
+    ctx.lineWidth = 1;
+    ctx.lineJoin = "round";
+    ctx.stroke(new Path2D(bracePath(braceX, group.top, group.bottom)));
+    drawLabel(
+      ctx,
+      [group.label],
+      braceX - BRACE_W - 3,
+      (group.top + group.bottom) / 2,
+      DAY_TEXT,
+      BLACK,
+      "right",
+    );
+  });
+
+  ctx.translate(offsetX, 0);
 
   const left = CX - BOX_W / 2;
   const right = CX + BOX_W / 2;
