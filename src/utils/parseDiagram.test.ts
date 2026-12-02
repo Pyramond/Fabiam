@@ -5,6 +5,7 @@ import type { Diagram } from "../types/diagram.types.ts";
 const DATA: Diagram = {
   title: "",
   description: "",
+  enableDays: false,
   steps: [
     {
       id: "e2765ba6-45fd-4f67-8c31-9bce59b408ae",
