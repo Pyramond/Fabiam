@@ -19,6 +19,8 @@ type DiagramContextType = {
   movePosition: (oldPose: number, newPose: number) => void;
   updateParameter: (id: string, parameter: string) => void;
   removeParameter: (id: string) => void;
+  enableDays: boolean;
+  setEnableDays: (value: boolean) => void;
 };
 
 const DiagramContext = createContext<DiagramContextType | null>(null);
@@ -29,6 +31,7 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
   const [steps, setSteps] = useState<Step[]>(() => [
     { id: crypto.randomUUID(), label: "Premier bloc", kind: "primary" },
   ]);
+  const [enableDays, setEnableDays] = useState<boolean>(false);
 
   function addStep(id: string, label: string, kind: "primary" | "secondary") {
     setSteps([
@@ -131,6 +134,7 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         title,
         description,
         steps,
+        enableDays,
         setTitle,
         setDescription,
         addStep,
@@ -145,6 +149,7 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         movePosition,
         updateParameter,
         removeParameter,
+        setEnableDays,
       }}
     >
       {children}

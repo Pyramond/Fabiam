@@ -5,6 +5,7 @@ export type Step = {
   inNode?: string;
   outNode?: string;
   parameter?: string;
+  day?: number;
 };
 export type Branch = { label: string; result: string };
 export type Diagram = {
