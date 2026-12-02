@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.0](https://github.com/Pyramond/Fabiam/compare/v1.0.0...v1.1.0) (2026-12-02)
+
+
+### Features
+
+* add enableDays parameter ([f59453a](https://github.com/Pyramond/Fabiam/commit/f59453ac9363fda119f021775c47112e31b93f96))
+* change steps day ([bd74266](https://github.com/Pyramond/Fabiam/commit/bd7426677bebe989b8d30280ab8596187e665225))
+* display days in exports ([0c78b34](https://github.com/Pyramond/Fabiam/commit/0c78b3441813729764ef949f1be14e0ba3f18f54))
+* update json export ([1cc6af8](https://github.com/Pyramond/Fabiam/commit/1cc6af847db28f7da45fef63ffb86ec93fe76a78))
+
 ## 1.0.0 (2026-11-28)
 
 
