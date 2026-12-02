@@ -112,6 +112,7 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
     setTitle(diagram.title);
     setDescription(diagram.description);
     setSteps(diagram.steps);
+    setEnableDaysState(diagram.enableDays ?? false);
   }
 
   function movePosition(oldPos: number, newPos: number): void {

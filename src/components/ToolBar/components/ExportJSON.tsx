@@ -6,10 +6,10 @@ import { slugify } from "../../../utils/slugify.ts";
 import JsonIcon from "../../../assets/icons/json.svg?react";
 
 export default function ExportJSON(): ReactNode {
-  const { title, description, steps } = useDiagram();
+  const { title, description, steps, enableDays } = useDiagram();
 
   function exportJSON() {
-    const data: Diagram = { title, description, steps };
+    const data: Diagram = { title, description, steps, enableDays };
     const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: "application/json",
     });

@@ -48,6 +48,15 @@ export function parseDiagram(text: string): Diagram {
     if (outNode !== undefined) step.outNode = outNode;
     const parameter = optionalString(value.parameter, `${where}.parameter`);
     if (parameter !== undefined) step.parameter = parameter;
+    if (value.day !== undefined && value.day !== null) {
+      if (
+        typeof value.day !== "number" ||
+        !Number.isInteger(value.day) ||
+        value.day < 0
+      )
+        throw new Error(`${where}.day doit être un entier positif.`);
+      step.day = value.day;
+    }
     return step;
   });
 
@@ -55,5 +64,6 @@ export function parseDiagram(text: string): Diagram {
     title: optionalString(raw.title, "title") ?? "",
     description: optionalString(raw.description, "description") ?? "",
     steps,
+    enableDays: raw.enableDays === true,
   };
 }
