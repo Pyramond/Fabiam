@@ -11,6 +11,10 @@ export const SIDE_IN_X = 0;
 export const SIDE_OUT_X = W - SIDE_W;
 export const PARAMETER_GAP = 10;
 export const PARAMETER_W = 120;
+/** Colonne des jours, ajoutée à gauche du diagramme quand les jours sont activés. */
+export const DAY_W = 55;
+/** Largeur de l'accolade (de la pointe aux extrémités). */
+export const BRACE_W = 7;
 
 export const CYAN = "#CFF5F7";
 export const BLUE = "#2B50F0";
@@ -41,6 +45,12 @@ export const SIDE_TEXT: TextStyle = {
   lineH: 10,
   maxChars: 22,
 };
+export const DAY_TEXT: TextStyle = {
+  size: 8,
+  bold: true,
+  lineH: 10,
+  maxChars: 10,
+};
 export const PARAMETER_TEXT: TextStyle = {
   size: 6.5,
   bold: false,
@@ -68,6 +78,8 @@ export function wrap(text: string, maxChars: number): string[] {
 export type SideLayout = { lines: string[]; y: number; h: number };
 /** Paramètre : texte aligné à gauche à partir de x, centré verticalement sur l'étape. */
 export type ParameterLayout = { lines: string[]; x: number; h: number };
+/** Groupe d'étapes consécutives d'un même jour, de top à bottom (repère du diagramme décalé). */
+export type DayGroup = { label: string; top: number; bottom: number };
 export type StepLayout = {
   step: Step;
   lines: string[];
@@ -100,12 +112,59 @@ function parameterBlock(step: Step): ParameterLayout | undefined {
   return { lines, x, h: lines.length * PARAMETER_TEXT.lineH };
 }
 
-export function computeLayout(steps: Step[]): {
+/**
+ * Tracé d'une accolade « { » dont les extrémités sont en x (à droite)
+ * et la pointe en x - BRACE_W, au milieu de [top, bottom].
+ */
+export function bracePath(x: number, top: number, bottom: number): string {
+  const mid = (top + bottom) / 2;
+  const xm = x - BRACE_W / 2;
+  const xl = x - BRACE_W;
+  const r = Math.min(4, (bottom - top) / 4);
+  return [
+    `M ${x} ${top}`,
+    `Q ${xm} ${top} ${xm} ${top + r}`,
+    `L ${xm} ${mid - r}`,
+    `Q ${xm} ${mid} ${xl} ${mid}`,
+    `Q ${xm} ${mid} ${xm} ${mid + r}`,
+    `L ${xm} ${bottom - r}`,
+    `Q ${xm} ${bottom} ${x} ${bottom}`,
+  ].join(" ");
+}
+
+function dayGroups(steps: Step[], slots: { top: number; bottom: number }[]) {
+  const groups: DayGroup[] = [];
+  let current: (DayGroup & { day: number }) | null = null;
+  steps.forEach((step, i) => {
+    const { top, bottom } = slots[i];
+    if (step.day === undefined) {
+      current = null;
+    } else if (current && current.day === step.day) {
+      current.bottom = bottom;
+    } else {
+      current = { day: step.day, label: `Jour ${step.day}`, top, bottom };
+      groups.push(current);
+    }
+  });
+  return groups.map(({ label, top, bottom }) => ({ label, top, bottom }));
+}
+
+/**
+ * Tout le diagramme est dessiné dans un repère décalé de offsetX vers la droite
+ * (place de la colonne des jours) ; width inclut ce décalage.
+ */
+export function computeLayout(
+  steps: Step[],
+  showDays = false,
+): {
   items: StepLayout[];
   height: number;
   width: number;
+  offsetX: number;
+  days: DayGroup[];
 } {
   const items: StepLayout[] = [];
+  const slots: { top: number; bottom: number }[] = [];
   let cursor = 0;
   let width = W;
 
@@ -144,8 +203,16 @@ export function computeLayout(steps: Step[]): {
       parameter,
     });
 
+    slots.push({ top: cursor, bottom: cursor + slot });
     cursor += slot + GAP;
   }
 
-  return { items, height: Math.max(cursor - GAP, 1), width };
+  const offsetX = showDays ? DAY_W : 0;
+  return {
+    items,
+    height: Math.max(cursor - GAP, 1),
+    width: width + offsetX,
+    offsetX,
+    days: showDays ? dayGroups(steps, slots) : [],
+  };
 }

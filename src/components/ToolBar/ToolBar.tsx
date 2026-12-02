@@ -5,12 +5,17 @@ import ExportMenu from "./components/ExportMenu.tsx";
 import ImportJSON from "./components/importJSON.tsx";
 import TourBtn from "./components/TourBtn.tsx";
 import PackageIcon from "../../assets/icons/package.svg?react";
+import ToggleDays from "./components/ToggleDays.tsx";
 
 export default function ToolBar(): ReactNode {
   const { addStep } = useDiagram();
 
   return (
-    <div className={"flex flex-col gap-1 sticky top-0 z-10 p-3"}>
+    <div
+      className={
+        "flex flex-col gap-2 sticky top-0 z-10 p-3 justify-center items-center"
+      }
+    >
       <div className={"flex flex-row gap-1 justify-center"}>
         <div id={"tour-target-1"} className={"flex flex-row gap-1"}>
           <Button
@@ -36,6 +41,7 @@ export default function ToolBar(): ReactNode {
         <ImportJSON />
         <ExportMenu />
       </div>
+      <ToggleDays />
     </div>
   );
 }

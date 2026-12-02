@@ -4,7 +4,7 @@ import { useDiagram } from "../../../context/DiagramContext.tsx";
 import PdfIcon from "../../../assets/icons/pdf.svg?react";
 
 export default function ExportPDF(): ReactNode {
-  const { title, description, steps } = useDiagram();
+  const { title, description, steps, enableDays } = useDiagram();
   const [pdfLoading, setPdfLoading] = useState(false);
 
   async function exportPdf() {
@@ -12,7 +12,7 @@ export default function ExportPDF(): ReactNode {
     try {
       const { downloadDiagramPdf } =
         await import("../../DiagramPdf/downloadDiagramPdf.tsx");
-      await downloadDiagramPdf({ title, description, steps });
+      await downloadDiagramPdf({ title, description, steps, enableDays });
     } catch (error) {
       console.error("Erreur lors de la génération du PDF", error);
     } finally {
