@@ -5,11 +5,11 @@ import { downloadDiagramPng } from "../../DiagramPng/downloadDiagramPng.ts";
 import PngIcon from "../../../assets/icons/png.svg?react";
 
 export default function ExportPNG(): ReactNode {
-  const { title, description, steps } = useDiagram();
+  const { title, description, steps, enableDays } = useDiagram();
 
   async function exportPng() {
     try {
-      await downloadDiagramPng({ title, description, steps });
+      await downloadDiagramPng({ title, description, steps, enableDays });
     } catch (error) {
       console.error("Erreur lors de la génération du PNG", error);
     }

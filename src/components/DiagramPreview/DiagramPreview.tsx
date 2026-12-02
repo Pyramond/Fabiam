@@ -1,16 +1,31 @@
 import { useDiagram } from "../../context/DiagramContext.tsx";
-import { Button, TextInput } from "@mantine/core";
+import {
+  ActionIcon,
+  Button,
+  NumberInput,
+  TextInput,
+  Tooltip,
+} from "@mantine/core";
 import { ArcherContainer, ArcherElement } from "react-archer";
 import LeftIcon from "../../assets/icons/left.svg?react";
 import RightIcon from "../../assets/icons/right.svg?react";
 import BinIcon from "../../assets/icons/bin.svg?react";
+import DownIcon from "../../assets/icons/down.svg?react";
 import ParameterBtn from "./components/ParameterBtn.tsx";
 import PositionMove from "./components/PositionMove.tsx";
 import InOutBlock from "./components/InOutBlock.tsx";
 
 export default function DiagramPreview() {
-  const { steps, updateStepLabel, removeStep, toggleInNode, toggleOutNode } =
-    useDiagram();
+  const {
+    steps,
+    updateStepLabel,
+    removeStep,
+    toggleInNode,
+    toggleOutNode,
+    enableDays,
+    updateDay,
+    applyDayToFollowing,
+  } = useDiagram();
 
   return (
     <ArcherContainer className={"m-10"}>
@@ -86,6 +101,37 @@ export default function DiagramPreview() {
               >
                 Supprimer
               </Button>
+              {enableDays && (
+                <div className={"flex flex-row items-center gap-1 self-center"}>
+                  <NumberInput
+                    size={"xs"}
+                    min={0}
+                    allowDecimal={false}
+                    placeholder={"Jour"}
+                    leftSection={<span className={"text-xs"}>J</span>}
+                    value={step.day ?? ""}
+                    onChange={(value) =>
+                      updateDay(
+                        step.id,
+                        typeof value === "number" ? value : undefined,
+                      )
+                    }
+                    className={"w-20"}
+                  />
+                  {index < steps.length - 1 && (
+                    <Tooltip label={"Appliquer aux blocs suivants"}>
+                      <ActionIcon
+                        variant={"light"}
+                        size={"md"}
+                        onClick={() => applyDayToFollowing(step.id)}
+                        aria-label={"Appliquer le jour aux blocs suivants"}
+                      >
+                        <DownIcon width={16} height={16} />
+                      </ActionIcon>
+                    </Tooltip>
+                  )}
+                </div>
+              )}
             </div>
           </ArcherElement>
 

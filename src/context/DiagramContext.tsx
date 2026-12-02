@@ -19,6 +19,10 @@ type DiagramContextType = {
   movePosition: (oldPose: number, newPose: number) => void;
   updateParameter: (id: string, parameter: string) => void;
   removeParameter: (id: string) => void;
+  enableDays: boolean;
+  setEnableDays: (value: boolean) => void;
+  updateDay: (id: string, day: number | undefined) => void;
+  applyDayToFollowing: (id: string) => void;
 };
 
 const DiagramContext = createContext<DiagramContextType | null>(null);
@@ -29,6 +33,18 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
   const [steps, setSteps] = useState<Step[]>(() => [
     { id: crypto.randomUUID(), label: "Premier bloc", kind: "primary" },
   ]);
+  const [enableDays, setEnableDaysState] = useState<boolean>(false);
+
+  function setEnableDays(value: boolean) {
+    setEnableDaysState(value);
+    if (value) {
+      setSteps((prev) =>
+        prev.map((step) =>
+          step.day === undefined ? { ...step, day: 1 } : step,
+        ),
+      );
+    }
+  }
 
   function addStep(id: string, label: string, kind: "primary" | "secondary") {
     setSteps([
@@ -37,6 +53,7 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         id: id,
         label: label,
         kind: kind,
+        ...(enableDays ? { day: 1 } : {}),
       },
     ]);
   }
@@ -95,6 +112,7 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
     setTitle(diagram.title);
     setDescription(diagram.description);
     setSteps(diagram.steps);
+    setEnableDaysState(diagram.enableDays ?? false);
   }
 
   function movePosition(oldPos: number, newPos: number): void {
@@ -125,12 +143,28 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
     );
   }
 
+  function updateDay(id: string, day: number | undefined) {
+    setSteps((prev) =>
+      prev.map((step) => (step.id === id ? { ...step, day } : step)),
+    );
+  }
+
+  function applyDayToFollowing(id: string) {
+    setSteps((prev) => {
+      const index = prev.findIndex((step) => step.id === id);
+      if (index === -1) return prev;
+      const day = prev[index].day;
+      return prev.map((step, i) => (i > index ? { ...step, day } : step));
+    });
+  }
+
   return (
     <DiagramContext.Provider
       value={{
         title,
         description,
         steps,
+        enableDays,
         setTitle,
         setDescription,
         addStep,
@@ -145,6 +179,9 @@ export function DiagramContextProvider({ children }: { children: ReactNode }) {
         movePosition,
         updateParameter,
         removeParameter,
+        setEnableDays,
+        updateDay,
+        applyDayToFollowing,
       }}
     >
       {children}

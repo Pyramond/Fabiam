@@ -7,6 +7,7 @@ import {
   Rect,
   Line,
   Polygon,
+  Path,
   G,
   StyleSheet,
 } from "@react-pdf/renderer";
@@ -21,6 +22,10 @@ import {
   BLACK,
   SIDE_TEXT,
   PARAMETER_TEXT,
+  DAY_W,
+  DAY_TEXT,
+  BRACE_W,
+  bracePath,
   computeLayout,
   type TextStyle,
 } from "../../utils/diagramLayout.ts";
@@ -99,90 +104,122 @@ function Arrow({
 
 function DiagramSvg({
   steps,
+  showDays,
   width,
   height,
 }: {
   steps: Step[];
+  showDays?: boolean;
   width: number;
   height: number;
 }) {
-  const { items, height: logicalH, width: logicalW } = computeLayout(steps);
+  const {
+    items,
+    height: logicalH,
+    width: logicalW,
+    offsetX,
+    days,
+  } = computeLayout(steps, showDays);
   const left = CX - BOX_W / 2;
   const right = CX + BOX_W / 2;
+  const braceX = DAY_W - 6;
 
   return (
     <Svg width={width} height={height} viewBox={`0 0 ${logicalW} ${logicalH}`}>
-      {items.map((item, i) => {
-        const centerY = item.y + item.h / 2;
-        const next = items[i + 1];
+      {days.map((group, i) => (
+        <G key={`day-${i}`}>
+          <Path
+            d={bracePath(braceX, group.top, group.bottom)}
+            stroke={BLUE}
+            strokeWidth={1}
+            strokeLinejoin="round"
+            fill="none"
+          />
+          <Label
+            lines={[group.label]}
+            cx={braceX - BRACE_W - 3}
+            cy={(group.top + group.bottom) / 2}
+            style={DAY_TEXT}
+            color={BLACK}
+            anchor="end"
+          />
+        </G>
+      ))}
+      <G transform={`translate(${offsetX}, 0)`}>
+        {items.map((item, i) => {
+          const centerY = item.y + item.h / 2;
+          const next = items[i + 1];
 
-        return (
-          <G key={item.step.id}>
-            <Rect
-              x={left}
-              y={item.y}
-              width={BOX_W}
-              height={item.h}
-              fill="#FFFFFF"
-              stroke={BLACK}
-              strokeWidth={0.5}
-            />
-            <Label
-              lines={item.lines}
-              cx={CX}
-              cy={centerY}
-              style={item.text}
-              color={BLACK}
-            />
+          return (
+            <G key={item.step.id}>
+              <Rect
+                x={left}
+                y={item.y}
+                width={BOX_W}
+                height={item.h}
+                fill="#FFFFFF"
+                stroke={BLACK}
+                strokeWidth={0.5}
+              />
+              <Label
+                lines={item.lines}
+                cx={CX}
+                cy={centerY}
+                style={item.text}
+                color={BLACK}
+              />
 
-            {next && <Arrow x1={CX} y1={item.y + item.h} x2={CX} y2={next.y} />}
+              {next && (
+                <Arrow x1={CX} y1={item.y + item.h} x2={CX} y2={next.y} />
+              )}
 
-            {item.inBox && (
-              <G>
+              {item.inBox && (
+                <G>
+                  <Label
+                    lines={item.inBox.lines}
+                    cx={SIDE_IN_X + SIDE_W - LABEL_GAP}
+                    cy={centerY}
+                    style={SIDE_TEXT}
+                    color={BLACK}
+                    anchor="end"
+                  />
+                  <Arrow
+                    x1={SIDE_IN_X + SIDE_W}
+                    y1={centerY}
+                    x2={left}
+                    y2={centerY}
+                  />
+                </G>
+              )}
+
+              {item.outBox && (
+                <G>
+                  <Label
+                    lines={item.outBox.lines}
+                    cx={SIDE_OUT_X + LABEL_GAP}
+                    cy={centerY}
+                    style={SIDE_TEXT}
+                    color={BLACK}
+                    anchor="start"
+                  />
+                  <Arrow x1={right} y1={centerY} x2={SIDE_OUT_X} y2={centerY} />
+                </G>
+              )}
+
+              {item.parameter && (
                 <Label
-                  lines={item.inBox.lines}
-                  cx={SIDE_IN_X + SIDE_W - LABEL_GAP}
+                  lines={item.parameter.lines}
+                  cx={item.parameter.x}
                   cy={centerY}
-                  style={SIDE_TEXT}
-                  color={BLACK}
-                  anchor="end"
-                />
-                <Arrow
-                  x1={SIDE_IN_X + SIDE_W}
-                  y1={centerY}
-                  x2={left}
-                  y2={centerY}
-                />
-              </G>
-            )}
-
-            {item.outBox && (
-              <G>
-                <Label
-                  lines={item.outBox.lines}
-                  cx={SIDE_OUT_X + LABEL_GAP}
-                  cy={centerY}
-                  style={SIDE_TEXT}
-                  color={BLACK}
+                  style={PARAMETER_TEXT}
+                  color={BLUE}
                   anchor="start"
                 />
-                <Arrow x1={right} y1={centerY} x2={SIDE_OUT_X} y2={centerY} />
-              </G>
-            )}
-
-            {item.parameter && (
-              <Label
-                lines={item.parameter.lines}
-                cx={item.parameter.x}
-                cy={centerY}
-                style={PARAMETER_TEXT}
-                color={BLUE}
-                anchor="start"
-              />
-            )}
-          </G>
-        );
-      })}
+              )}
+            </G>
+          );
+        })}
+      </G>
     </Svg>
   );
 }
@@ -197,7 +234,10 @@ const styles = StyleSheet.create({
 });
 
 export default function DiagramPdf({ data }: { data: Diagram }) {
-  const { height: logicalH, width: logicalW } = computeLayout(data.steps);
+  const { height: logicalH, width: logicalW } = computeLayout(
+    data.steps,
+    data.enableDays,
+  );
 
   const availW = A4_W - PAGE_PADDING * 2;
   const availH = A4_H - PAGE_PADDING * 2 - HEADER_H;
@@ -220,6 +260,7 @@ export default function DiagramPdf({ data }: { data: Diagram }) {
           ) : (
             <DiagramSvg
               steps={data.steps}
+              showDays={data.enableDays}
               width={logicalW * scale}
               height={logicalH * scale}
             />
