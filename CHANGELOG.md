@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/Pyramond/Fabiam/compare/v1.1.0...v1.2.0) (2026-12-03)
+
+
+### Features
+
+* add responsive ([af79083](https://github.com/Pyramond/Fabiam/commit/af79083cf6e763b9a0a3f32b07f61db9521e99d8))
+
 ## [1.1.0](https://github.com/Pyramond/Fabiam/compare/v1.0.0...v1.1.0) (2026-12-02)
 
 
