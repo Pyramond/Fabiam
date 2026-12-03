@@ -8,7 +8,9 @@ export default function Header(): ReactNode {
   const navigate = useNavigate();
 
   return (
-    <header className={"flex flex-row justify-between w-full"}>
+    <header
+      className={"flex flex-row items-center justify-between w-full gap-2 px-2"}
+    >
       <ActionIcon
         variant={"transparent"}
         size={"xl"}
@@ -17,7 +19,12 @@ export default function Header(): ReactNode {
         <GithubLogo width={32} height={32} fill={"black"} />
       </ActionIcon>
 
-      <Title onClick={() => navigate("/")} className={"hover:cursor-pointer"}>
+      <Title
+        onClick={() => navigate("/")}
+        className={"hover:cursor-pointer"}
+        ta={"center"}
+        fz={{ base: 22, sm: 34 }}
+      >
         Diagramme de fabrication
       </Title>
 

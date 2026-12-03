@@ -12,7 +12,11 @@ export default function SetInformations(): ReactNode {
   }
 
   return (
-    <div className={"flex flex-col p-5 md:flex-row gap-3 mt-5"}>
+    <div
+      className={
+        "flex flex-col w-full max-w-sm md:max-w-none md:w-auto p-5 md:flex-row gap-3 mt-5"
+      }
+    >
       <TextInput
         label={"Nom du diagramme"}
         value={title}

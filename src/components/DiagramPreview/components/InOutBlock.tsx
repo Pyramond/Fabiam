@@ -16,7 +16,7 @@ export default function InOutBlock({
     return (
       <div
         className={
-          "w-44 rounded-lg border border-dashed border-emerald-500 bg-emerald-50 px-2 py-1 shadow-sm"
+          "w-full md:w-44 rounded-lg border border-dashed border-emerald-500 bg-emerald-50 px-2 py-1 shadow-sm"
         }
       >
         <span
@@ -42,7 +42,7 @@ export default function InOutBlock({
     return (
       <div
         className={
-          "w-44 rounded-lg border border-dashed border-amber-500 bg-amber-50 px-2 py-1 shadow-sm"
+          "w-full md:w-44 rounded-lg border border-dashed border-amber-500 bg-amber-50 px-2 py-1 shadow-sm"
         }
       >
         <span

@@ -13,11 +13,14 @@ export default function ToolBar(): ReactNode {
   return (
     <div
       className={
-        "flex flex-col gap-2 sticky top-0 z-10 p-3 justify-center items-center"
+        "flex flex-col gap-2 sticky top-0 z-10 p-3 justify-center items-center w-full"
       }
     >
-      <div className={"flex flex-row gap-1 justify-center"}>
-        <div id={"tour-target-1"} className={"flex flex-row gap-1"}>
+      <div className={"flex flex-row flex-wrap gap-1 justify-center"}>
+        <div
+          id={"tour-target-1"}
+          className={"flex flex-row flex-wrap gap-1 justify-center"}
+        >
           <Button
             onClick={() =>
               addStep(crypto.randomUUID(), "Primary step", "primary")
@@ -37,7 +40,7 @@ export default function ToolBar(): ReactNode {
         </div>
         <TourBtn />
       </div>
-      <div className={"flex flex-row gap-1 justify-center"}>
+      <div className={"flex flex-row flex-wrap gap-1 justify-center"}>
         <ImportJSON />
         <ExportMenu />
       </div>
