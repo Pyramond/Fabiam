@@ -15,7 +15,7 @@ export default function StackDisplay(): ReactNode {
   const HEIGHT: number = 30;
 
   return (
-    <div className={"mx-auto w-10/12 overflow-hidden"}>
+    <div className={"mx-auto w-11/12 md:w-10/12 overflow-x-auto"}>
       <Table striped highlightOnHover withTableBorder withRowBorders={false}>
         <Table.Thead>
           <Table.Tr>
