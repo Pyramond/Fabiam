@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/Pyramond/Fabiam/compare/v1.2.0...v1.2.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **position:** update number input width depending on number length ([cc53d47](https://github.com/Pyramond/Fabiam/commit/cc53d47379cb918ecd627504a0ecf5bc4ba4109d))
+
 ## [1.2.0](https://github.com/Pyramond/Fabiam/compare/v1.1.0...v1.2.0) (2026-12-03)
 
 
