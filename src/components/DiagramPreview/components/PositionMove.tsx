@@ -17,10 +17,13 @@ export default function PositionMove({ index }: { index: number }): ReactNode {
     movePosition(index, index + 1);
   }
 
+  const digits = String(steps.length).length;
+
   return (
     <div className={"flex flex-row items-center justify-center gap-1"}>
       <NumberInput
-        className={"w-8.5"}
+        style={{ width: `calc(${digits}ch + 1.625rem)` }}
+        styles={{ input: { textAlign: "center", paddingInline: 0 } }}
         min={1}
         max={steps.length}
         allowDecimal={false}
