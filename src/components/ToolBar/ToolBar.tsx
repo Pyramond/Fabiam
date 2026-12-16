@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@mantine/core";
 import { useDiagram } from "../../context/DiagramContext.tsx";
 import ExportMenu from "./components/ExportMenu.tsx";
@@ -9,12 +9,31 @@ import ToggleDays from "./components/ToggleDays.tsx";
 
 export default function ToolBar(): ReactNode {
   const { addStep } = useDiagram();
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const [isStuck, setIsStuck] = useState(false);
+
+  useEffect(() => {
+    const updateIsStuck = () => {
+      const top = toolbarRef.current?.getBoundingClientRect().top ?? 1;
+      setIsStuck(window.scrollY > 0 && top <= 0);
+    };
+
+    updateIsStuck();
+    window.addEventListener("scroll", updateIsStuck, { passive: true });
+    window.addEventListener("resize", updateIsStuck);
+
+    return () => {
+      window.removeEventListener("scroll", updateIsStuck);
+      window.removeEventListener("resize", updateIsStuck);
+    };
+  }, []);
 
   return (
     <div
-      className={
-        "flex flex-col gap-2 sticky top-0 z-10 p-3 justify-center items-center w-full"
-      }
+      ref={toolbarRef}
+      className={`flex flex-col gap-2 sticky top-0 z-10 p-3 justify-center items-center w-full transition-colors duration-200 ${
+        isStuck ? "bg-white/70 backdrop-blur-sm shadow-2xs" : ""
+      }`}
     >
       <div className={"flex flex-row flex-wrap gap-1 justify-center"}>
         <div
