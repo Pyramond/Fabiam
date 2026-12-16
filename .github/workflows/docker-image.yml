@@ -15,6 +15,11 @@ jobs:
       - name: Build the Docker image
         run: docker build . --file Dockerfile --tag dayamond/fabiam:latest
 
+      - name: Docker Hub connection
+        uses: docker/login-action@v3
+        with:
+          username: dayamond
+          password: ${{ secrets.DOCKER_HUB_TOKEN }}
+
       - name: Push image to Docker Hub
-        run: docker login -u dayamond -p ${{ secrets.DOCKER_HUB_TOKEN }}
-          docker push dayamond/fabiam:latest
+        run: docker push dayamond/fabiam:latest
