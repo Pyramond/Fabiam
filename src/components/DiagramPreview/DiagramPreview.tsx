@@ -59,7 +59,7 @@ export default function DiagramPreview() {
               >
                 <div className={"flex flex-row justify-between"}>
                   <PositionMove index={index} />
-                  <ParameterBtn id={step.id} />
+                  <ParameterBtn step={step} />
                 </div>
 
                 <TextInput
