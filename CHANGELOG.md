@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/Pyramond/Fabiam/compare/v1.2.1...v1.3.0) (2026-12-16)
+
+
+### Features
+
+* add toolbar background when scrolling ([77b64cc](https://github.com/Pyramond/Fabiam/commit/77b64cc183b6a667930d53d95b874732d0ff3db7))
+
+
+### Bug Fixes
+
+* show imported block parameters ([1f4e41c](https://github.com/Pyramond/Fabiam/commit/1f4e41c093ac02b6ab534c4a027d07a54bf0074b))
+
 ## [1.2.1](https://github.com/Pyramond/Fabiam/compare/v1.2.0...v1.2.1) (2026-12-10)
 
 
